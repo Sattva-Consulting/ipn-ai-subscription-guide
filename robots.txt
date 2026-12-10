@@ -1,0 +1,5 @@
+# All search engines and AI crawlers are welcome to read this page.
+User-agent: *
+Allow: /
+
+Sitemap: https://ai-subs-guide.indiapartnernetwork.org/sitemap.xml
