@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Subscription Guide for NGOs | India Partner Network</title>
+<style>
+  :root {
+    --navy: #0E487D;
+    --orange: #EC881B;
+    --yellow: #FCCD46;
+    --sky: #D3E4F3;
+    --sky-soft: #EEF4FA;
+    --ink: #1F2A37;
+    --muted: #5B6675;
+    --line: #DCE3EA;
+    --bg: #F7F9FB;
+    --ok: #1E7B4E;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Segoe UI", "Nirmala UI", "Noto Sans Devanagari", Mangal, Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.55;
+  }
+  html[lang="hi"] body { line-height: 1.7; }
+  header { background: #fff; border-bottom: 4px solid var(--orange); }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+  .brand { display: flex; align-items: center; gap: 18px; padding: 16px 0; }
+  .brand img { height: 56px; width: auto; display: block; }
+  .brand .logo-link { display: block; border-radius: 4px; }
+  .brand .logo-link:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+  .brand .divider { width: 1px; align-self: stretch; background: var(--line); }
+  .brand .tool-name { color: var(--navy); font-weight: 600; font-size: 15px; letter-spacing: .02em; }
+  .lang { margin-left: auto; display: flex; border: 1px solid #B8C4D0; border-radius: 999px; overflow: hidden; flex-shrink: 0; }
+  .lang button {
+    background: #fff; color: var(--navy); border: 0; padding: 6px 14px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+  }
+  .lang button + button { border-left: 1px solid #B8C4D0; }
+  .lang button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+  .lang button:focus-visible { outline: 3px solid var(--yellow); outline-offset: -3px; }
+  .hero { padding: 32px 0 8px; }
+  h1 { color: var(--navy); font-size: 30px; line-height: 1.25; margin: 0 0 10px; }
+  html[lang="hi"] h1 { line-height: 1.4; }
+  .lede { color: var(--muted); margin: 0; max-width: 680px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 26px; margin: 24px 0; }
+  .card h2 { color: var(--navy); font-size: 20px; margin: 0 0 18px; }
+  .field { margin-bottom: 22px; }
+  .field > label, .field > .label { display: block; font-weight: 600; margin-bottom: 4px; }
+  .hint { color: var(--muted); font-size: 13.5px; margin: 0 0 8px; }
+  .num { width: 140px; padding: 10px 12px; font-size: 16px; border: 1px solid #B8C4D0; border-radius: 8px; }
+  select { width: 100%; max-width: 520px; padding: 10px 12px; font-size: 16px; border: 1px solid #B8C4D0; border-radius: 8px; background: #fff; font-family: inherit; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pills input { position: absolute; opacity: 0; pointer-events: none; }
+  .pills label {
+    border: 1px solid #B8C4D0; border-radius: 999px; padding: 8px 16px; cursor: pointer; font-size: 15px; background: #fff;
+    transition: background .15s, border-color .15s;
+  }
+  .pills input:checked + label { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .pills input:focus-visible + label, .num:focus, select:focus { outline: 3px solid var(--yellow); outline-offset: 1px; }
+  .error { color: #B42318; font-size: 14px; margin-top: 6px; display: none; }
+  button.primary {
+    background: var(--orange); color: #fff; border: 0; border-radius: 8px; padding: 13px 26px; font-size: 16px; font-weight: 600; cursor: pointer; font-family: inherit;
+  }
+  button.primary:hover { background: #D97812; }
+  button.primary:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+  /* Form buttons: submit on the left, "Clear selection" right-justified (v19). */
+  .actions { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  button.secondary {
+    background: #fff; color: var(--navy); border: 1px solid var(--navy); border-radius: 8px; padding: 12px 22px; font-size: 16px; font-weight: 600; cursor: pointer; font-family: inherit;
+  }
+  button.secondary:hover { background: var(--sky-soft); }
+  button.secondary:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+  /* "Find a tech vendor" button between Next steps and Your answers (v20). */
+  .vendor-cta { margin: 26px 0 4px; }
+  a.vendor-btn {
+    display: inline-block; background: var(--navy); color: #fff; text-decoration: none; border-radius: 8px;
+    padding: 12px 24px; font-size: 16px; font-weight: 600;
+  }
+  a.vendor-btn:hover { background: #0B3A66; }
+  a.vendor-btn:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+
+  /* Results */
+  #results { display: none; }
+  .rec { border: 2px solid var(--navy); border-radius: 12px; overflow: hidden; background: #fff; margin: 24px 0; }
+  .rec-head { background: var(--navy); color: #fff; padding: 16px 24px; }
+  .rec-head .tag { font-size: 12.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--yellow); font-weight: 700; }
+  .rec-head h2 { margin: 2px 0 0; font-size: 22px; color: #fff; }
+  .rec-body { padding: 20px 24px 24px; }
+  .rec-summary { margin: 0 0 18px; }
+  .layers { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
+  .layer { background: var(--sky-soft); border-radius: 10px; padding: 14px 16px; }
+  .layer .who { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+  .layer .what { font-weight: 700; color: var(--navy); margin: 2px 0; }
+  .layer .cost { font-size: 14px; color: var(--ink); }
+  .total { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; border-top: 1px solid var(--line); padding-top: 14px; }
+  .total .amt { font-size: 26px; font-weight: 700; color: var(--navy); }
+  .total .note { color: var(--muted); font-size: 14px; }
+  .fallback { background: #FFF6E5; border-radius: 6px; padding: 12px 16px; margin-top: 18px; font-size: 15px; }
+  .alert { background: var(--sky-soft); border-radius: 6px; padding: 12px 16px; margin-top: 12px; font-size: 15px; }
+  h3.section { color: var(--navy); font-size: 18px; margin: 30px 0 12px; }
+  .options { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .opt { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px; position: relative; }
+  .opt.is-rec { border: 2px solid var(--orange); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 2px 10px; margin-bottom: 8px; }
+  .badge.rec { background: var(--orange); color: #fff; }
+  .badge.base { background: var(--sky); color: var(--navy); }
+  .badge.alt { background: #EEF0F3; color: var(--muted); }
+  .opt h4 { margin: 0 0 6px; font-size: 16px; color: var(--ink); }
+  .opt p { margin: 0 0 8px; font-size: 14.5px; color: var(--muted); }
+  .opt .price { font-weight: 700; color: var(--ink); font-size: 15px; }
+  .opt ul { margin: 6px 0 0; padding-left: 18px; font-size: 14px; color: var(--muted); }
+  .steps { margin: 0; padding-left: 22px; }
+  .steps li { margin-bottom: 8px; }
+  a { color: var(--navy); }
+  .fine { color: var(--muted); font-size: 13px; }
+  footer { border-top: 1px solid var(--line); background: #fff; margin-top: 40px; padding: 18px 0 28px; }
+  @media (max-width: 640px) {
+    h1 { font-size: 24px; }
+    .layers { grid-template-columns: 1fr; }
+    .card, .rec-body { padding: 18px; }
+    .brand { gap: 12px; }
+    .brand img { height: 44px; }
+  }
+  @media (max-width: 480px) {
+    .brand .divider, .brand .tool-name { display: none; }
+  }
+  .rec-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  button.print {
+    flex-shrink: 0; background: #fff; color: var(--navy); border: 0; border-radius: 8px; padding: 8px 14px;
+    font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; font-family: inherit;
+  }
+  button.print:hover { background: var(--sky); }
+  button.print:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+  .answers { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 6px 18px; margin: 0; }
+  .answers div { display: grid; grid-template-columns: 220px 1fr; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .answers div:last-child { border-bottom: 0; }
+  .answers dt { color: var(--muted); }
+  .answers dd { margin: 0; font-weight: 600; }
+  .disclaimer { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 14px; }
+  .sources-note { color: var(--muted); font-size: 14px; margin: 0 0 8px; }
+  .sources { margin: 0; padding-left: 20px; font-size: 14.5px; }
+  .sources li { margin-bottom: 4px; }
+  @media (max-width: 640px) {
+    .answers div { grid-template-columns: 1fr; gap: 0; }
+    .rec-head { flex-direction: column; }
+  }
+  @media print {
+    #form-card, .hero, button.print, .lang, .vendor-cta { display: none !important; }
+    body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    /* Let the recommendation box and sections flow across pages, so a tall box
+       never leaves page 1 empty (v14). Keep small pieces and headings together. */
+    .rec-head, .layers, .total, .fallback, .alert, .opt, .steps li, .answers div, .sources li, footer { break-inside: avoid; }
+    .rec-head, h3.section, .sources-note { break-after: avoid; }
+    footer { margin-top: 20px; }
+    .sources a::after { content: " (" attr(href) ")"; font-size: 11px; color: var(--muted); word-break: break-all; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap brand">
+    <a class="logo-link" data-link="ipn"><img src="data:image/png;base64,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" alt="India Partner Network"></a>
+    <span class="divider"></span>
+    <span class="tool-name" data-i18n="toolName">AI Subscription Guide</span>
+    <div class="lang" role="group" aria-label="Language / भाषा">
+      <button type="button" data-lang="en" lang="en" aria-pressed="true">English</button>
+      <button type="button" data-lang="hi" lang="hi" aria-pressed="false">हिन्दी</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1 data-i18n="h1">Which AI subscriptions should your NGO buy?</h1>
+    <p class="lede" data-i18n="lede">Answer a few quick questions about your organisation. You'll get a clear recommendation for general-purpose AI assistants (Gemini, Copilot, Claude and ChatGPT), sized to your team and budget, at nonprofit prices.</p>
+  </section>
+
+  <form id="form-card" class="card" novalidate>
+    <h2 data-i18n="formTitle">About your organisation</h2>
+
+    <div class="field">
+      <span class="label" data-i18n="qBudget">1. What is your annual budget?</span>
+      <div class="pills" id="budget-pills"></div>
+      <div class="error" id="err-budget" data-i18n="errBudget">Please choose your budget range.</div>
+    </div>
+
+    <div class="field">
+      <label for="staff" data-i18n="qStaff">2. How many staff use a computer for work most days?</label>
+      <p class="hint" data-i18n="hintStaff">Count people who write, plan, report or analyse at a desk. Leave out field staff who mainly work on phones.</p>
+      <input class="num" id="staff" type="number" min="1" max="2000" inputmode="numeric" placeholder="e.g. 25">
+      <div class="error" id="err-staff" data-i18n="errStaff">Please enter a number between 1 and 2,000.</div>
+    </div>
+
+    <div class="field">
+      <label for="suite" data-i18n="qSuite">3. Which email and office suite does your organisation use?</label>
+      <select id="suite"></select>
+      <div class="error" id="err-suite" data-i18n="errSuite">Please choose your office suite.</div>
+    </div>
+
+    <div class="field" id="verified-field" style="display:none">
+      <span class="label" data-i18n="qVerified">4. Is your NGO approved on a tech nonprofit programme?</span>
+      <p class="hint" data-i18n-html="hintVerified">For example <a data-link="google">Google for Nonprofits</a>, <a data-link="microsoft">Microsoft Nonprofits</a> or <a data-link="goodstack">Goodstack</a> (which verifies NGOs for Google, Claude and ChatGPT discounts). If more than one applies, choose the first in the list.</p>
+      <select id="verified"></select>
+      <div class="error" id="err-verified" data-i18n="errChoice">Please choose an option.</div>
+    </div>
+
+    <div class="field" id="fcra-field" style="display:none">
+      <span class="label"><span class="qn" data-base="4"></span>. <span data-i18n="qFcra">Does your NGO have FCRA registration?</span></span>
+      <p class="hint" data-i18n="hintFcra"></p>
+      <div class="pills" id="fcra-pills"></div>
+      <div class="error" id="err-fcra" data-i18n="errChoice">Please choose an option.</div>
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="primary" data-i18n="submit">Get my recommendation</button>
+      <button type="button" class="secondary" id="clear-btn" data-i18n="clear">Clear selection</button>
+    </div>
+  </form>
+
+  <section id="results" aria-live="polite"></section>
+</main>
+
+<footer>
+  <div class="wrap fine">
+    <p id="footer-prices"></p>
+    <p data-i18n="footerEndorse">Recommendations are based on price and fit for typical NGO needs, and are not an endorsement of any product.</p>
+    <p class="disclaimer" data-i18n-html="disclaimer"></p>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   CONFIGURATION — EDIT THIS SECTION WHEN PRICES OR OFFERS CHANGE
+   ---------------------------------------------------------------------
+   Everything the recommendation depends on lives here. The logic below
+   reads from this object, so in most cases you only need to update
+   numbers, names, links and text in this block.
+   Fields ending in _hi are the Hindi versions of the text next to them.
+   If you change an English text, update its _hi version too.
+   ===================================================================== */
+const CONFIG = {
+  lastUpdated: "5 December 2026",
+  usdToInr: 93,          // FBIL/RBI reference rate ₹93.04 per USD on 4 Dec 2026 (about ₹92–94 through Nov 2026)
+  gstRate: 0.18,         // GST on imported online software services
+
+  // Budget bands. planningBudgetInr is the figure used to cap AI spend
+  // (roughly the middle of each band).
+  budgetBands: [
+    { id: "lt1",  label: "Under ₹1 Cr", label_hi: "₹1 करोड़ से कम",     planningBudgetInr: 50_00_000 },
+    { id: "1to5", label: "₹1–5 Cr",     label_hi: "₹1–5 करोड़",         planningBudgetInr: 2_50_00_000 },
+    { id: "5to10",label: "₹5–10 Cr",    label_hi: "₹5–10 करोड़",        planningBudgetInr: 7_50_00_000 },
+    { id: "10to20",label:"₹10–20 Cr",   label_hi: "₹10–20 करोड़",       planningBudgetInr: 15_00_00_000 },
+    { id: "gt20", label: "Over ₹20 Cr", label_hi: "₹20 करोड़ से ज़्यादा", planningBudgetInr: 25_00_00_000 }
+  ],
+
+  // How many paid seats to recommend.
+  seatRules: {
+    powerUserShare: 0.25,          // share of computer-using staff who get a paid seat
+    minSeats: 2,                   // most team plans need at least 2 seats
+    maxShareOfBudget: 0.0025,      // cap paid AI spend at 0.25% of annual budget
+    fallbackSeats: 2,              // seats suggested in the "if budget is tight" line
+    // 90-day pilot (v11). The page recommends starting with a pilot, and treats the
+    // powerUserShare figure above only as the most to expand to after the pilot.
+    pilotShare: 0.10,              // pilot seats as a share of computer-using staff
+    pilotMinSeats: 2,
+    pilotMaxSeats: 20,
+    pilotDays: 90
+  },
+
+  // If the dearer assistant costs no more than this % above the cheaper one,
+  // the tool treats them as equivalent and names both.
+  equivalenceThresholdPct: 25,
+
+  // General-purpose AI assistants bought as separate team subscriptions.
+  assistants: [
+    {
+      id: "claude",
+      name: "Claude Team",
+      vendor: "Anthropic",
+      usdPerUserMonth: 3,   // Nonprofit rate for low/middle-income countries (India qualifies). Source: claude.com/solutions/nonprofits, checked 5 Dec 2026
+      priceNote: "nonprofit rate for NGOs in low- and middle-income countries, including India",
+      priceNote_hi: "भारत सहित निम्न और मध्यम आय वाले देशों के NGO के लिए नॉन-प्रॉफ़िट दर",
+      familiarName: "Claude",   // used in "if your team already works in ..." line
+      minSeats: 2, maxSeats: 150,
+      applyUrl: "https://claude.com/solutions/nonprofits",
+      strengths: "Strong at long documents, proposal and report writing, and analysing files you upload.",
+      strengths_hi: "लंबे दस्तावेज़ों, प्रस्ताव और रिपोर्ट लिखने, और अपलोड की गई फ़ाइलों के विश्लेषण में अच्छा।"
+    },
+    {
+      id: "chatgpt",
+      name: "ChatGPT Business",
+      vendor: "OpenAI",
+      usdPerUserMonth: 8,   // Nonprofit price, billed annually ($10 if monthly). Source: help.openai.com/en/articles/9359041, checked 5 Dec 2026
+      priceNote: "nonprofit price, billed annually",
+      priceNote_hi: "नॉन-प्रॉफ़िट कीमत, सालाना बिलिंग पर",
+      familiarName: "ChatGPT",
+      minSeats: 2, maxSeats: 200,
+      applyUrl: "https://help.openai.com/en/articles/9359041-chatgpt-for-nonprofits",
+      strengths: "Strong at writing, data analysis, image generation and voice conversations.",
+      strengths_hi: "लेखन, डेटा विश्लेषण, इमेज बनाने और आवाज़ से बातचीत में अच्छा।"
+    }
+  ],
+
+  // Office suites. "baseline" is the AI everyone gets at no extra cost.
+  // "upgrade" is the option to put AI inside email and documents.
+  // askFcra: show the FCRA question, because this suite's advice depends on
+  // Google for Nonprofits, which needs FCRA in India (see googleIndiaRequiresFcra).
+  suites: {
+    google_np: {
+      label: "Google Workspace for Nonprofits (free edition)",
+      label_hi: "Google Workspace for Nonprofits (मुफ़्त संस्करण)",
+      family: "google", verified: true,
+      baseline: {
+        name: "Gemini app and NotebookLM",
+        name_hi: "Gemini ऐप और NotebookLM",
+        detail: "Included free in Workspace for Nonprofits: Gemini chat, Deep Research, Gems, and NotebookLM for working with your own documents.",
+        detail_hi: "Workspace for Nonprofits में मुफ़्त शामिल: Gemini चैट, Deep Research, Gems, और अपने दस्तावेज़ों पर काम करने के लिए NotebookLM।"
+      },
+      upgrade: "googleStandard"
+    },
+    google_paid: {
+      label: "Google Workspace – regular paid plan (Business Starter, Standard, etc.)",
+      label_hi: "Google Workspace – सामान्य पेड प्लान (Business Starter, Standard आदि)",
+      family: "google", verified: false, askFcra: true,
+      baseline: {
+        name: "Gemini in your current Workspace plan",
+        name_hi: "आपके मौजूदा Workspace प्लान में Gemini",
+        detail: "Google now includes Gemini in its Business plans. Starter has Gemini in Gmail and a basic Gemini app; Standard and above add Gemini in Docs, Sheets and Meet.",
+        detail_hi: "Google अब अपने Business प्लान में Gemini शामिल करता है। Starter में Gmail में Gemini और एक बुनियादी Gemini ऐप मिलता है; Standard और उससे ऊपर के प्लान में Docs, Sheets और Meet में भी Gemini मिलता है।"
+      },
+      upgrade: "googleStandard"
+    },
+    ms_np: {
+      label: "Microsoft 365 through the nonprofit programme",
+      label_hi: "नॉन-प्रॉफ़िट प्रोग्राम के ज़रिए Microsoft 365",
+      family: "microsoft", verified: true,
+      baseline: {
+        name: "Microsoft 365 Copilot Chat",
+        detail: "Free for anyone signed in with a work account on an eligible Microsoft 365 plan, with enterprise data protection.",
+        detail_hi: "योग्य Microsoft 365 प्लान पर वर्क अकाउंट से साइन-इन करने वाले हर व्यक्ति के लिए मुफ़्त, एंटरप्राइज़ डेटा सुरक्षा के साथ।"
+      },
+      upgrade: "copilotBusiness"
+    },
+    ms_paid: {
+      label: "Microsoft 365 – regular paid plan",
+      label_hi: "Microsoft 365 – सामान्य पेड प्लान",
+      family: "microsoft", verified: false,
+      baseline: {
+        name: "Microsoft 365 Copilot Chat",
+        detail: "Free for anyone signed in with a work account on an eligible Microsoft 365 plan, with enterprise data protection.",
+        detail_hi: "योग्य Microsoft 365 प्लान पर वर्क अकाउंट से साइन-इन करने वाले हर व्यक्ति के लिए मुफ़्त, एंटरप्राइज़ डेटा सुरक्षा के साथ।"
+      },
+      upgrade: "copilotBusiness"
+    },
+    none: {
+      label: "Free Gmail, personal accounts, or no standard suite",
+      label_hi: "मुफ़्त Gmail, निजी अकाउंट, या कोई तय सुइट नहीं",
+      family: "none", verified: false, askFcra: true,
+      baseline: {
+        name: "Google Workspace for Nonprofits (free)",
+        name_hi: "Google Workspace for Nonprofits (मुफ़्त)",
+        detail: "Once approved, your NGO gets free organisation email plus the Gemini app and NotebookLM for everyone, with your data kept under organisation control.",
+        detail_hi: "स्वीकृति मिलने पर आपके NGO को मुफ़्त संस्थागत ईमेल मिलता है, साथ ही सबके लिए Gemini ऐप और NotebookLM, और आपका डेटा संस्था के नियंत्रण में रहता है।"
+      },
+      upgrade: null,
+      // Used instead when the NGO has no FCRA registration and so can't join Google for Nonprofits.
+      // Microsoft's published eligibility rules don't require FCRA. Source: microsoft.com/nonprofits/eligibility, checked 5 Dec 2026
+      noFcra: {
+        baseline: {
+          name: "Microsoft 365 Business Basic and Copilot Chat (free)",
+          name_hi: "Microsoft 365 Business Basic और Copilot Chat (मुफ़्त)",
+          detail: "Google for Nonprofits needs FCRA registration in India, so Microsoft's nonprofit programme is your free option. Once approved, your NGO gets Microsoft 365 Business Basic free for up to 300 users, with organisation email, Office web apps, and Copilot Chat with enterprise data protection.",
+          detail_hi: "भारत में Google for Nonprofits के लिए FCRA रजिस्ट्रेशन ज़रूरी है, इसलिए Microsoft का नॉन-प्रॉफ़िट प्रोग्राम आपके लिए मुफ़्त विकल्प है। स्वीकृति मिलने पर आपके NGO को 300 यूज़र्स तक के लिए Microsoft 365 Business Basic मुफ़्त मिलता है, जिसमें संस्थागत ईमेल, Office वेब ऐप, और एंटरप्राइज़ डेटा सुरक्षा के साथ Copilot Chat शामिल हैं।",
+          // Used instead when the NGO is already approved by Microsoft Nonprofits (v17).
+          detailApproved: "As an approved Microsoft nonprofit, your NGO can get Microsoft 365 Business Basic free for up to 300 users, with organisation email, Office web apps, and Copilot Chat with enterprise data protection.",
+          detailApproved_hi: "Microsoft के स्वीकृत नॉन-प्रॉफ़िट के रूप में आपके NGO को 300 यूज़र्स तक के लिए Microsoft 365 Business Basic मुफ़्त मिल सकता है, जिसमें संस्था का ईमेल, Office वेब ऐप, और एंटरप्राइज़ डेटा सुरक्षा के साथ Copilot Chat शामिल हैं।",
+        },
+        upgrade: "copilotBusiness",
+        setupUrl: "https://www.microsoft.com/en-us/microsoft-365/business/nonprofit-plans-and-pricing"
+      }
+    }
+  },
+
+  // Suite AI upgrades.
+  upgrades: {
+    googleStandard: {
+      name: "Google Workspace Business Standard (nonprofit price)",
+      name_hi: "Google Workspace Business Standard (नॉन-प्रॉफ़िट कीमत)",
+      shortName: "Gemini in Gmail and Docs",
+      shortName_hi: "Gmail और Docs में Gemini",
+      inrPerUserMonth: 270,   // ESTIMATE: ~75% nonprofit discount on India list price of ₹1,080 (annual plan), unchanged on 5 Dec 2026. Google's nonprofit page lists only US$3.50 (1-year). Confirm with Google.
+      appliesTo: "allStaff",  // Workspace editions are normally bought for every user
+      summary: "Puts Gemini inside Gmail, Docs, Sheets, Slides and Meet for every user, plus a higher-tier Gemini app.",
+      summary_hi: "हर यूज़र के लिए Gmail, Docs, Sheets, Slides और Meet के अंदर Gemini, साथ ही Gemini ऐप का बेहतर स्तर।",
+      applyUrl: "https://www.google.com/nonprofits/workspace/compare/"
+    },
+    copilotBusiness: {
+      name: "Microsoft 365 Copilot Business",
+      shortName: "Copilot in Word, Excel and Outlook",
+      shortName_hi: "Word, Excel और Outlook में Copilot",
+      usdPerUserMonth: 21,    // List price. Microsoft's nonprofit pages list no Copilot Business price; a 15% first-year promotion ($18) runs to 31 Dec 2026. Sold without a Microsoft 365 plan since 1 Dec 2026. Checked 5 Dec 2026.
+      appliesTo: "seats",     // can be added for selected users
+      summary: "Puts Copilot inside Word, Excel, PowerPoint, Outlook and Teams for selected users.",
+      summary_hi: "चुने हुए यूज़र्स के लिए Word, Excel, PowerPoint, Outlook और Teams के अंदर Copilot।",
+      applyUrl: "https://www.microsoft.com/en-us/microsoft-365/business/nonprofit-plans-and-pricing"
+    }
+  },
+
+  // Google for Nonprofits in India accepts only Societies, Trusts and Section 8
+  // companies with FCRA registration, verified through Goodstack. Set to false
+  // if Google drops the FCRA rule; the FCRA question then disappears.
+  // Source: support.google.com/nonprofits/answer/3215869 (India), checked 5 Dec 2026
+  googleIndiaRequiresFcra: true,
+
+  // Cheapest personal plans, suggested only when one person uses a computer
+  // (team plans need 2 seats). Consumer prices, GST included.
+  // Sources: ChatGPT Go and Google AI Plus India prices, checked 5 Dec 2026
+  singleUserPlan: { names: ["ChatGPT Go", "Google AI Plus"], inrPerMonth: 399 },
+
+  // Where to apply for nonprofit verification. Also used for the links
+  // in the hint under question 4.
+  verifyLinks: {
+    google: "https://www.google.co.in/nonprofits/",
+    microsoft: "https://nonprofit.microsoft.com/",
+    goodstack: "https://goodstack.org/"
+  },
+
+  // India Partner Network homepage (linked in the footer).
+  ipnHomeUrl: "https://www.indiapartnernetwork.org/",
+
+  // IPN directory of tech vendors, filtered for AI services. Linked from the
+  // "Find a tech vendor" button between Next steps and Your answers (v20).
+  vendorDirectoryUrl: "https://www.indiapartnernetwork.org/wp/directory/?_sort=&s=&post_type=hp_listing&_category=89&services%5B%5D=149&domains_covered%5B%5D=46",
+
+  // Official pages behind the recommendations, listed under "Sources" at the end
+  // of the report (v13). Check each link still opens the right page every month.
+  sources: [
+    { text: "Claude for Nonprofits: Claude Team nonprofit prices",
+      text_hi: "Claude for Nonprofits: Claude Team की नॉन-प्रॉफ़िट कीमतें",
+      url: "https://claude.com/solutions/nonprofits" },
+    { text: "OpenAI for Nonprofits: ChatGPT Business nonprofit price",
+      text_hi: "OpenAI for Nonprofits: ChatGPT Business की नॉन-प्रॉफ़िट कीमत",
+      url: "https://help.openai.com/en/articles/9359041-chatgpt-for-nonprofits" },
+    { text: "Google: AI features included in Google Workspace for Nonprofits",
+      text_hi: "Google: Google Workspace for Nonprofits में शामिल AI सुविधाएँ",
+      url: "https://support.google.com/nonprofits/answer/16345471" },
+    { text: "Google: Workspace editions and prices for nonprofits",
+      text_hi: "Google: नॉन-प्रॉफ़िट के लिए Workspace संस्करण और कीमतें",
+      url: "https://www.google.com/nonprofits/workspace/compare/" },
+    { text: "Microsoft: Microsoft 365 plans and prices for nonprofits",
+      text_hi: "Microsoft: नॉन-प्रॉफ़िट के लिए Microsoft 365 प्लान और कीमतें",
+      url: "https://www.microsoft.com/en-us/microsoft-365/business/nonprofit-plans-and-pricing" },
+    { text: "Google for Nonprofits: eligibility in India, including FCRA",
+      text_hi: "Google for Nonprofits: भारत में पात्रता, FCRA सहित",
+      url: "https://support.google.com/nonprofits/answer/3215869?hl=en&co=GENIE.CountryCode%3DIN" },
+    { text: "Microsoft Nonprofits: eligibility",
+      text_hi: "Microsoft Nonprofits: पात्रता",
+      url: "https://www.microsoft.com/nonprofits/eligibility" },
+    { text: "Goodstack: nonprofit verification for Google, Claude and ChatGPT",
+      text_hi: "Goodstack: Google, Claude और ChatGPT के लिए नॉन-प्रॉफ़िट सत्यापन",
+      url: "https://goodstack.org/" }
+  ]
+};
+/* ===================== END OF CONFIGURATION ===================== */
+
+
+/* ---------- Page text in English and Hindi ----------
+   Every sentence the page shows lives here, in both languages.
+   Product names (Claude, Gemini, etc.) stay in English in both.
+   Entries that are functions build sentences from the numbers. */
+const MONTHS_HI = { January: "जनवरी", February: "फ़रवरी", March: "मार्च", April: "अप्रैल", May: "मई", June: "जून",
+  July: "जुलाई", August: "अगस्त", September: "सितंबर", October: "अक्टूबर", November: "नवंबर", December: "दिसंबर" };
+
+const TEXT = {
+  en: {
+    pageTitle: "AI Subscription Guide for NGOs | India Partner Network",
+    toolName: "AI Subscription Guide",
+    h1: "Which AI subscriptions should your NGO buy?",
+    lede: "Answer a few quick questions about your organisation. You'll get a clear recommendation for general-purpose AI assistants (Gemini, Copilot, Claude and ChatGPT), sized to your team and budget, at nonprofit prices.",
+    formTitle: "About your organisation",
+    qBudget: "1. What is your annual budget?",
+    qStaff: "2. How many staff use a computer for work most days?",
+    hintStaff: "Count people who write, plan, report or analyse at a desk. Leave out field staff who mainly work on phones.",
+    staffPlaceholder: "e.g. 25",
+    qSuite: "3. Which email and office suite does your organisation use?",
+    suitePlaceholder: "Choose one…",
+    qVerified: "4. Is your NGO approved on a tech nonprofit programme?",
+    hintVerified: `For example <a data-link="google">Google for Nonprofits</a>, <a data-link="microsoft">Microsoft Nonprofits</a> or <a data-link="goodstack">Goodstack</a> (which verifies NGOs for Google, Claude and ChatGPT discounts). If more than one applies, choose the first in the list.`,
+    qFcra: "Does your NGO have FCRA registration?",
+    hintFcra: "In India, Google for Nonprofits is open only to NGOs registered under the Foreign Contribution (Regulation) Act. Claude and ChatGPT nonprofit plans don't require it.",
+    submit: "Get my recommendation",
+    clear: "Clear selection",
+    errBudget: "Please choose your budget range.",
+    errStaff: "Please enter a number between 1 and 2,000.",
+    errSuite: "Please choose your office suite.",
+    errChoice: "Please choose an option.",
+    footerPrices: (date, gst, fx) => `Prices last updated <strong>${date}</strong>. Costs are indicative annual estimates in Indian rupees, including ${gst} GST, converted at ₹${fx} per US dollar. They assume your NGO is approved for each vendor's nonprofit programme. Please confirm current prices with the vendor before buying.`,
+    footerEndorse: "Recommendations are based on price and fit for typical NGO needs, and are not an endorsement of any product.",
+    disclaimer: `<strong>Disclaimer:</strong> This guide is designed as a helpful starting point for choosing AI subscriptions. It does not replace your own judgement. Please evaluate the recommendation against your organisation's needs, and confirm prices and terms with each vendor, before making any decision. Neither this tool nor <a data-link="ipn">India Partner Network</a> (IPN) is responsible for decisions you make based on it.`,
+    options: {
+      verified: { google: "Yes, Google for Nonprofits", microsoft: "Yes, Microsoft Nonprofits", goodstack: "Yes, through Goodstack only", no: "No, not yet", unsure: "Not sure" },
+      fcra: { yes: "Yes", no: "No", unsure: "Not sure" }
+    },
+
+    // Results
+    or: " or ", and: " and ",
+    plural: (n, w) => `${n} ${{ seat: "seat", user: "user", powerUser: "power user" }[w]}${n === 1 ? "" : "s"}`,
+    pct: n => (n < 0.01 ? "under 0.01" : n.toFixed(2)) + "%",
+    freeSuffix: / \(free\)$/,
+    tag: "Our recommendation",
+    print: "Print or save as PDF",
+    headlineAssistant: (base, seats, what) => `${base} for everyone, plus ${seats} of ${what}`,
+    headlineAssistantPilot: (base, seats, what) => `${base} for everyone, plus ${seats} of ${what} to start`,
+    aPaidAssistant: "a paid AI assistant",
+    summaryPilot: (days, n, target, cost, showShare) => ` Start with a ${days}-day pilot of ${n} seats for people likely to use AI every week, such as fundraising, M&E and leadership. If they use it regularly, expand to at most ${target} seats (about ${cost} a year)${showShare ? ", roughly one in four of your computer users" : ""}.`,
+    whoPilot: seats => `${seats} to start`,
+    summaryAssistant: source => `Give everyone the AI that comes free with ${source || "your office suite"}, and buy paid seats only for the people who rely on AI most, such as those writing proposals, donor reports and analysis.`,
+    summaryEither: names => ` ${names} are equally good choices at similar cost, so pick whichever your team prefers.`,
+    summaryFamiliar: (familiar, name, total, n) => ` If your team already works in ${familiar} and would rather not switch, ${name} costs about ${total} a year for ${n} seats.`,
+    srcGoogleNp: "Google Workspace for Nonprofits",
+    srcMicrosoftNp: "Microsoft 365 for nonprofits",
+    perSeatYear: x => `${x} per seat a year`,
+    perSeatYearNote: (x, note) => `${x} per seat a year (${note})`,
+    everyone: n => `Everyone (${n})`,
+    noExtraCost: "No extra cost",
+    estPerYear: "estimated per year, including GST",
+    perComputerUser: x => `About ${x} a year for each staff member who uses a computer`,
+    ifTight: "If budget is tight:",
+    fbStart: (seats, names, cost) => `Start with ${seats} seats of ${names} for the people who write the most proposals and reports, for about ${cost} a year, and add more once you see the value.`,
+    fbFree: base => `Use ${base} on its own for now, at no cost, and add paid seats when your budget allows.`,
+    noteLimited: (seats, p) => `We've kept paid seats to ${seats} so that AI spend stays within about ${p} of your budget.`,
+    noteExceeds: (name, max, vendors) => `Your team needs more paid seats than ${name} allows (up to ${max}). At your size, ask ${vendors} about Enterprise plans and the nonprofit pricing available for them.`,
+    noteLimitedTarget: (seats, p) => `We've capped the expanded number at ${seats} seats so that AI spend stays within about ${p} of your budget.`,
+    noteExceedsPilot: (name, max, vendors) => `If you expand after the pilot, your team may need more seats than ${name} allows (up to ${max}). If so, ask ${vendors} about Enterprise plans and the nonprofit pricing available for them.`,
+    noteMinSeats: n => `Team plans need at least ${n} seats, so the cost assumes the minimum.`,
+    noteSingleUser: (names, month, year) => `If only one person needs AI for now, a personal plan such as ${names} costs about ${month} a month (about ${year} a year). Pay for it from the organisation's account, and keep sensitive data out of it.`,
+    noteNoFcraNone: `Google for Nonprofits needs FCRA registration in India, so we've suggested Microsoft's nonprofit programme as your free base instead.`,
+    noteNoFcraPaid: `Without FCRA registration, your NGO can't get Google's nonprofit discount, so we haven't suggested upgrading your Workspace plan. Claude and ChatGPT nonprofit prices don't need FCRA.`,
+    noteFcraUnsureNone: `Google for Nonprofits in India needs FCRA registration, and registration as a Society, Trust or Section 8 company. Check this before you apply. If you don't have FCRA, Microsoft's nonprofit programme (free Microsoft 365 Business Basic with Copilot Chat) is the alternative.`,
+    noteFcraUnsurePaid: `Google's nonprofit discount in India needs FCRA registration. If you don't have it, the Workspace upgrade price shown here won't apply, but Claude and ChatGPT nonprofit prices still will.`,
+    noteOrgTypes: `Check the rules for your type of organisation. Google and Microsoft don't accept schools, colleges or hospitals, though their charitable arms often can apply. Microsoft also excludes faith-based organisations in India. Claude excludes universities and large health systems.`,
+    noteUnsure: `These prices need nonprofit approval. If you're not sure whether you're approved, check first; if you aren't, getting verified is free and is your first step.`,
+    noteUnverified: `These prices need nonprofit approval. Getting verified is free and is your first step.`,
+    badgeBase: "For everyone", badgeRec: "Recommended add-on", badgeAlt: "Alternative",
+    optAssistantTitle: users => `Paid AI assistant for ${users}`,
+    optAssistantTitlePilot: (start, target) => `Paid AI assistant: ${start} to start, up to ${target}`,
+    perYearPilot: (x, y, n) => `${x} a year to start; up to ${y} a year for ${n} seats`,
+    optEither: names => `${names} are equivalent for most NGO work, so choose either one.`,
+    optRecommended: (name, other) => `${name} is the recommended paid AI assistant for most eligible Indian NGOs because of its substantially lower nonprofit pricing. ${other} should be considered where specific organisational requirements or demonstrated productivity benefits justify its higher cost.`,
+    optAssistantLine: (name, per, total, n, strengths) => `<strong>${name}</strong>: ${per} per seat a year, ${total} for ${n}. ${strengths}`,
+    perYear: x => `${x} a year`,
+    upgradeAllStaff: staff => ` It's usually bought for all ${staff} users, so it costs more than a few assistant seats.`,
+    upgradeSeats: ` It costs far more per seat than a standalone assistant, so it's worth it only if your team needs AI inside Word, Excel and Outlook specifically.`,
+    upgradeNeedsGoogle: ` The nonprofit price needs approval from Google for Nonprofits, which in India requires FCRA registration.`,
+    upgradePrice: (x, users) => `${x} a year for ${users}`,
+    stepMicrosoft: link => `Apply to ${link("Microsoft Nonprofits")}. Approved NGOs get Microsoft 365 Business Basic free and steep discounts on other plans.`,
+    stepGoogle: (link, gs) => `Apply to ${link("Google for Nonprofits")}. In India it needs FCRA registration and registration as a Society, Trust or Section 8 company, and verification is done through ${gs("Goodstack")}. Claude and ChatGPT also verify through Goodstack, but don't need FCRA.`,
+    stepGoodstack: link => `Get verified through ${link("Goodstack")}, which Claude and ChatGPT use to confirm nonprofit status. It's free and doesn't need FCRA.`,
+    stepGoodstackMs: link => `If you haven't already, get verified through ${link("Goodstack")}, which Claude and ChatGPT use to confirm nonprofit status. Microsoft Nonprofits approval doesn't carry over on its own, though this may be quicker if Goodstack checked your NGO for Microsoft. It's free and doesn't need FCRA.`,
+    stepGoodstackGoogle: link => `If you haven't already, get verified through ${link("Goodstack")}, which Claude and ChatGPT use to confirm nonprofit status. Google for Nonprofits approval doesn't carry over on its own, but Goodstack has already checked your NGO for Google, so this should be quick. It's free.`,
+    stepMoveMicrosoft: link => `Once approved, set up ${link("Microsoft 365 Business Basic")} (free) for your team, so everyone gets an organisation account with Copilot Chat.`,
+    stepSetupMicrosoft: link => `Set up ${link("Microsoft 365 Business Basic")} (free) for your team, so everyone gets an organisation account with Copilot Chat.`,
+    noteMsApproved: `As your NGO is already approved by Microsoft Nonprofits, we've suggested Microsoft 365, which you can set up now without a new application.`,
+    stepMove: link => `Move your team onto ${link("Google Workspace for Nonprofits")} (free), so everyone gets an organisation account with Gemini and NotebookLM.`,
+    stepTellStaff: base => `Make sure everyone knows they already have <strong>${base}</strong> and signs in with their work account to use it.`,
+    stepBuy: (links, seats) => `Request nonprofit pricing for ${links} and buy ${seats} for the staff who write and analyse the most.`,
+    stepReview: `Review usage after three months. Move seats from people who rarely use them to those who need them, and add seats if there's demand.`,
+    stepBuyPilot: (links, seats, days) => `Request nonprofit pricing for ${links} and buy ${seats} for a ${days}-day pilot. Give them to staff likely to use AI every week, such as those in fundraising, M&E and leadership.`,
+    stepReviewPilot: (days, target) => `After ${days} days, check who used their seat regularly. Move seats from people who rarely use them, and add seats, up to about ${target}, only where there's clear demand.`,
+    optionsTitle: "Options we considered",
+    stepsTitle: "Next steps",
+    findVendor: "Find a tech vendor for your AI needs",
+    answersTitle: "Your answers",
+    ansBudget: "Annual budget",
+    ansStaff: "Staff using a computer most days",
+    ansSuite: "Office suite",
+    ansVerified: "Approved on a nonprofit programme",
+    ansFcra: "FCRA registration",
+    sourcesTitle: "Sources",
+    sourcesNote: date => `Official vendor pages behind these recommendations. Prices were last checked on ${date}.`
+  },
+
+  hi: {
+    pageTitle: "NGO के लिए AI सब्सक्रिप्शन गाइड | India Partner Network",
+    toolName: "AI सब्सक्रिप्शन गाइड",
+    h1: "आपके NGO को कौन-से AI सब्सक्रिप्शन लेने चाहिए?",
+    lede: "अपनी संस्था के बारे में कुछ आसान सवालों के जवाब दें। आपको सामान्य कामकाज वाले AI असिस्टेंट (Gemini, Copilot, Claude और ChatGPT) के लिए एक साफ़ सुझाव मिलेगा, जो आपकी टीम और बजट के हिसाब से और नॉन-प्रॉफ़िट कीमतों पर होगा।",
+    formTitle: "आपकी संस्था के बारे में",
+    qBudget: "1. आपकी संस्था का सालाना बजट कितना है?",
+    qStaff: "2. कितने कर्मचारी ज़्यादातर दिनों में काम के लिए कंप्यूटर इस्तेमाल करते हैं?",
+    hintStaff: "उन लोगों को गिनें जो डेस्क पर लिखने, योजना बनाने, रिपोर्ट तैयार करने या विश्लेषण का काम करते हैं। उस फ़ील्ड स्टाफ़ को न गिनें जो ज़्यादातर फ़ोन पर काम करता है।",
+    staffPlaceholder: "जैसे 25",
+    qSuite: "3. आपकी संस्था कौन-सा ईमेल और ऑफ़िस सुइट इस्तेमाल करती है?",
+    suitePlaceholder: "कोई एक चुनें…",
+    qVerified: "4. क्या आपका NGO किसी टेक नॉन-प्रॉफ़िट प्रोग्राम में स्वीकृत है?",
+    hintVerified: `जैसे <a data-link="google">Google for Nonprofits</a>, <a data-link="microsoft">Microsoft Nonprofits</a> या <a data-link="goodstack">Goodstack</a> (जो Google, Claude और ChatGPT की छूट के लिए NGO का सत्यापन करता है)। अगर एक से ज़्यादा लागू हों, तो सूची में सबसे पहले वाला चुनें।`,
+    qFcra: "क्या आपके NGO के पास FCRA रजिस्ट्रेशन है?",
+    hintFcra: "भारत में Google for Nonprofits सिर्फ़ उन NGO के लिए है जो विदेशी अंशदान (विनियमन) अधिनियम (FCRA) के तहत रजिस्टर्ड हैं। Claude और ChatGPT के नॉन-प्रॉफ़िट प्लान के लिए यह ज़रूरी नहीं है।",
+    submit: "मेरा सुझाव देखें",
+    clear: "चयन हटाएँ",
+    errBudget: "कृपया अपनी बजट सीमा चुनें।",
+    errStaff: "कृपया 1 से 2,000 के बीच कोई संख्या लिखें।",
+    errSuite: "कृपया अपना ऑफ़िस सुइट चुनें।",
+    errChoice: "कृपया एक विकल्प चुनें।",
+    footerPrices: (date, gst, fx) => `कीमतें आख़िरी बार <strong>${date}</strong> को अपडेट की गईं। लागत भारतीय रुपये में सालाना अनुमान है, जिसमें ${gst} GST शामिल है, और ₹${fx} प्रति अमेरिकी डॉलर की दर से बदली गई है। यह मानकर चला गया है कि आपका NGO हर वेंडर के नॉन-प्रॉफ़िट प्रोग्राम में स्वीकृत है। ख़रीदने से पहले कृपया वेंडर से मौजूदा कीमतें पक्की कर लें।`,
+    footerEndorse: "सुझाव आम NGO ज़रूरतों के लिए कीमत और उपयुक्तता के आधार पर दिए गए हैं, और ये किसी प्रोडक्ट का समर्थन नहीं हैं।",
+    disclaimer: `<strong>अस्वीकरण:</strong> यह गाइड AI सब्सक्रिप्शन चुनने के लिए एक उपयोगी शुरुआत है। यह आपके अपने विवेक की जगह नहीं लेती। कोई भी फ़ैसला लेने से पहले, कृपया इस सुझाव को अपनी संस्था की ज़रूरतों के हिसाब से परखें, और हर वेंडर से कीमतें और शर्तें पक्की करें। इसके आधार पर लिए गए आपके फ़ैसलों के लिए न तो यह टूल और न ही <a data-link="ipn">India Partner Network</a> (IPN) ज़िम्मेदार है।`,
+    options: {
+      verified: { google: "हाँ, Google for Nonprofits", microsoft: "हाँ, Microsoft Nonprofits", goodstack: "हाँ, सिर्फ़ Goodstack के ज़रिए", no: "नहीं, अभी नहीं", unsure: "पक्का नहीं पता" },
+      fcra: { yes: "हाँ", no: "नहीं", unsure: "पक्का नहीं पता" }
+    },
+
+    // Results
+    or: " या ", and: " और ",
+    plural: (n, w) => `${n} ${{ seat: n === 1 ? "सीट" : "सीटें", user: "यूज़र", powerUser: "पावर यूज़र" }[w]}`,
+    pct: n => (n < 0.01 ? "0.01% से कम" : n.toFixed(2) + "%"),
+    freeSuffix: / \(मुफ़्त\)$/,
+    tag: "हमारा सुझाव",
+    print: "प्रिंट करें या PDF सेव करें",
+    headlineAssistant: (base, seats, what) => `सबके लिए ${base}, साथ ही ${what} की ${seats}`,
+    headlineAssistantPilot: (base, seats, what) => `सबके लिए ${base}, साथ ही शुरुआत में ${what} की ${seats}`,
+    aPaidAssistant: "एक पेड AI असिस्टेंट",
+    summaryPilot: (days, n, target, cost, showShare) => ` शुरुआत ${n} सीटों के ${days} दिन के पायलट से करें, उन लोगों के लिए जो हर हफ़्ते AI इस्तेमाल कर सकते हैं, जैसे फ़ंडरेज़िंग, M&E और लीडरशिप। अगर वे इसे नियमित रूप से इस्तेमाल करें, तो ज़्यादा से ज़्यादा ${target} सीटों तक बढ़ाएँ (लगभग ${cost} प्रति वर्ष)${showShare ? ", यानी कंप्यूटर इस्तेमाल करने वाले लगभग हर चार में से एक व्यक्ति के लिए" : ""}।`,
+    whoPilot: seats => `शुरुआत में ${seats}`,
+    summaryAssistant: source => `सबको वह AI दें जो ${source || "आपके ऑफ़िस सुइट"} के साथ मुफ़्त मिलता है, और पेड सीटें सिर्फ़ उन लोगों के लिए ख़रीदें जो AI पर सबसे ज़्यादा निर्भर हैं, जैसे प्रस्ताव, डोनर रिपोर्ट और विश्लेषण लिखने वाले।`,
+    summaryEither: names => ` ${names} लगभग एक जैसी कीमत पर बराबर अच्छे विकल्प हैं, इसलिए आपकी टीम जिसे पसंद करे, वह चुनें।`,
+    summaryFamiliar: (familiar, name, total, n) => ` अगर आपकी टीम पहले से ${familiar} पर काम करती है और बदलना नहीं चाहती, तो ${n} सीटों के लिए ${name} की लागत लगभग ${total} प्रति वर्ष होगी।`,
+    srcGoogleNp: "Google Workspace for Nonprofits",
+    srcMicrosoftNp: "नॉन-प्रॉफ़िट के लिए Microsoft 365",
+    perSeatYear: x => `${x} प्रति सीट प्रति वर्ष`,
+    perSeatYearNote: (x, note) => `${x} प्रति सीट प्रति वर्ष (${note})`,
+    everyone: n => `सभी (${n})`,
+    noExtraCost: "कोई अतिरिक्त लागत नहीं",
+    estPerYear: "अनुमानित सालाना लागत, GST सहित",
+    perComputerUser: x => `कंप्यूटर इस्तेमाल करने वाले हर कर्मचारी पर लगभग ${x} प्रति वर्ष`,
+    ifTight: "बजट कम हो तो:",
+    fbStart: (seats, names, cost) => `सबसे ज़्यादा प्रस्ताव और रिपोर्ट लिखने वालों के लिए ${names} की ${seats} सीटों से शुरुआत करें, जिनकी लागत लगभग ${cost} प्रति वर्ष होगी, और फ़ायदा दिखने पर और सीटें जोड़ें।`,
+    fbFree: base => `फ़िलहाल सिर्फ़ ${base} का मुफ़्त इस्तेमाल करें, और बजट होने पर पेड सीटें जोड़ें।`,
+    noteLimited: (seats, p) => `हमने पेड सीटें ${seats} तक रखी हैं, ताकि AI पर ख़र्च आपके बजट के लगभग ${p} के अंदर रहे।`,
+    noteExceeds: (name, max, vendors) => `आपकी टीम को ${name} की सीमा (अधिकतम ${max} सीटें) से ज़्यादा पेड सीटें चाहिए। आपके आकार की संस्था के लिए ${vendors} से Enterprise प्लान और उन पर मिलने वाली नॉन-प्रॉफ़िट कीमतों के बारे में पूछें।`,
+    noteLimitedTarget: (seats, p) => `हमने बढ़ाई जा सकने वाली सीटों की संख्या ${seats} तक सीमित रखी है, ताकि AI पर ख़र्च आपके बजट के लगभग ${p} के अंदर रहे।`,
+    noteExceedsPilot: (name, max, vendors) => `पायलट के बाद सीटें बढ़ाने पर आपकी टीम को ${name} की सीमा (अधिकतम ${max} सीटें) से ज़्यादा सीटें चाहिए हो सकती हैं। ऐसे में ${vendors} से Enterprise प्लान और उन पर मिलने वाली नॉन-प्रॉफ़िट कीमतों के बारे में पूछें।`,
+    noteMinSeats: n => `टीम प्लान में कम से कम ${n} सीटें लेनी होती हैं, इसलिए लागत न्यूनतम सीटों के हिसाब से है।`,
+    noteSingleUser: (names, month, year) => `अगर अभी सिर्फ़ एक व्यक्ति को AI चाहिए, तो ${names} जैसा निजी प्लान लगभग ${month} प्रति माह (लगभग ${year} प्रति वर्ष) में मिलता है। इसका भुगतान संस्था के खाते से करें, और इसमें संवेदनशील डेटा न डालें।`,
+    noteNoFcraNone: `भारत में Google for Nonprofits के लिए FCRA रजिस्ट्रेशन ज़रूरी है, इसलिए हमने आपके मुफ़्त आधार के लिए Microsoft का नॉन-प्रॉफ़िट प्रोग्राम सुझाया है।`,
+    noteNoFcraPaid: `FCRA रजिस्ट्रेशन के बिना आपके NGO को Google की नॉन-प्रॉफ़िट छूट नहीं मिल सकती, इसलिए हमने Workspace प्लान अपग्रेड करने का सुझाव नहीं दिया है। Claude और ChatGPT की नॉन-प्रॉफ़िट कीमतों के लिए FCRA ज़रूरी नहीं है।`,
+    noteFcraUnsureNone: `भारत में Google for Nonprofits के लिए FCRA रजिस्ट्रेशन, और Society, Trust या Section 8 कंपनी के रूप में रजिस्ट्रेशन ज़रूरी है। आवेदन से पहले यह जाँच लें। अगर आपके पास FCRA नहीं है, तो Microsoft का नॉन-प्रॉफ़िट प्रोग्राम (Copilot Chat के साथ मुफ़्त Microsoft 365 Business Basic) दूसरा विकल्प है।`,
+    noteFcraUnsurePaid: `भारत में Google की नॉन-प्रॉफ़िट छूट के लिए FCRA रजिस्ट्रेशन ज़रूरी है। अगर यह आपके पास नहीं है, तो यहाँ दिखाई गई Workspace अपग्रेड की कीमत लागू नहीं होगी, लेकिन Claude और ChatGPT की नॉन-प्रॉफ़िट कीमतें फिर भी लागू होंगी।`,
+    noteOrgTypes: `अपनी संस्था के प्रकार के नियम जाँच लें। Google और Microsoft स्कूल, कॉलेज या अस्पताल को स्वीकार नहीं करते, हालाँकि उनकी चैरिटेबल शाखाएँ अक्सर आवेदन कर सकती हैं। Microsoft भारत में धर्म-आधारित संस्थाओं को भी शामिल नहीं करता। Claude विश्वविद्यालयों और बड़े हेल्थ सिस्टम को शामिल नहीं करता।`,
+    noteUnsure: `इन कीमतों के लिए नॉन-प्रॉफ़िट स्वीकृति ज़रूरी है। अगर आपको पक्का नहीं पता कि आप स्वीकृत हैं या नहीं, तो पहले जाँच लें; अगर नहीं हैं, तो सत्यापन मुफ़्त है और यही आपका पहला कदम है।`,
+    noteUnverified: `इन कीमतों के लिए नॉन-प्रॉफ़िट स्वीकृति ज़रूरी है। सत्यापन मुफ़्त है और यही आपका पहला कदम है।`,
+    badgeBase: "सबके लिए", badgeRec: "सुझाया गया ऐड-ऑन", badgeAlt: "दूसरा विकल्प",
+    optAssistantTitle: users => `${users} के लिए पेड AI असिस्टेंट`,
+    optAssistantTitlePilot: (start, target) => `पेड AI असिस्टेंट: शुरुआत में ${start}, ज़्यादा से ज़्यादा ${target} तक`,
+    perYearPilot: (x, y, n) => `शुरुआत में ${x} प्रति वर्ष; ${n} सीटों के लिए ज़्यादा से ज़्यादा ${y} प्रति वर्ष`,
+    optEither: names => `ज़्यादातर NGO कामों के लिए ${names} बराबर हैं, इसलिए इनमें से कोई भी चुनें।`,
+    optRecommended: (name, other) => `ज़्यादातर योग्य भारतीय NGO के लिए ${name} सुझाया गया पेड AI असिस्टेंट है, क्योंकि इसकी नॉन-प्रॉफ़िट कीमत काफ़ी कम है। ${other} पर तब विचार करना चाहिए, जब संस्था की ख़ास ज़रूरतें या साबित हो चुके उत्पादकता के फ़ायदे इसकी ज़्यादा कीमत को सही ठहराएँ।`,
+    optAssistantLine: (name, per, total, n, strengths) => `<strong>${name}</strong>: ${per} प्रति सीट प्रति वर्ष, ${n} सीटों के लिए ${total}। ${strengths}`,
+    perYear: x => `${x} प्रति वर्ष`,
+    upgradeAllStaff: staff => ` इसे आम तौर पर सभी ${staff} यूज़र्स के लिए ख़रीदा जाता है, इसलिए यह कुछ असिस्टेंट सीटों से महँगा पड़ता है।`,
+    upgradeSeats: ` इसकी प्रति सीट कीमत एक अलग असिस्टेंट से कहीं ज़्यादा है, इसलिए यह तभी फ़ायदेमंद है जब आपकी टीम को ख़ास तौर पर Word, Excel और Outlook के अंदर AI चाहिए।`,
+    upgradeNeedsGoogle: ` नॉन-प्रॉफ़िट कीमत के लिए Google for Nonprofits की स्वीकृति ज़रूरी है, जिसके लिए भारत में FCRA रजिस्ट्रेशन ज़रूरी है।`,
+    upgradePrice: (x, users) => `${users} के लिए ${x} प्रति वर्ष`,
+    stepMicrosoft: link => `${link("Microsoft Nonprofits")} के लिए आवेदन करें। स्वीकृत NGO को Microsoft 365 Business Basic मुफ़्त मिलता है, और दूसरे प्लान पर भारी छूट मिलती है।`,
+    stepGoogle: (link, gs) => `${link("Google for Nonprofits")} के लिए आवेदन करें। भारत में इसके लिए FCRA रजिस्ट्रेशन और Society, Trust या Section 8 कंपनी के रूप में रजिस्ट्रेशन ज़रूरी है, और सत्यापन ${gs("Goodstack")} के ज़रिए होता है। Claude और ChatGPT भी Goodstack से सत्यापन करते हैं, लेकिन उनके लिए FCRA ज़रूरी नहीं है।`,
+    stepGoodstack: link => `${link("Goodstack")} के ज़रिए सत्यापन कराएँ, जिससे Claude और ChatGPT नॉन-प्रॉफ़िट स्थिति की पुष्टि करते हैं। यह मुफ़्त है और इसके लिए FCRA ज़रूरी नहीं है।`,
+    stepGoodstackMs: link => `अगर पहले से नहीं कराया है, तो ${link("Goodstack")} के ज़रिए सत्यापन कराएँ, जिससे Claude और ChatGPT नॉन-प्रॉफ़िट स्थिति की पुष्टि करते हैं। Microsoft Nonprofits की स्वीकृति अपने-आप लागू नहीं होती, हालाँकि अगर Goodstack ने Microsoft के लिए आपके NGO की जाँच की थी, तो यह जल्दी हो सकता है। यह मुफ़्त है और इसके लिए FCRA ज़रूरी नहीं है।`,
+    stepGoodstackGoogle: link => `अगर पहले से नहीं कराया है, तो ${link("Goodstack")} के ज़रिए सत्यापन कराएँ, जिससे Claude और ChatGPT नॉन-प्रॉफ़िट स्थिति की पुष्टि करते हैं। Google for Nonprofits की स्वीकृति अपने-आप लागू नहीं होती, लेकिन Goodstack Google के लिए आपके NGO की जाँच पहले ही कर चुका है, इसलिए यह जल्दी हो जाना चाहिए। यह मुफ़्त है।`,
+    stepMoveMicrosoft: link => `स्वीकृति मिलने पर अपनी टीम के लिए ${link("Microsoft 365 Business Basic")} (मुफ़्त) सेट करें, ताकि सबको Copilot Chat के साथ संस्था का अकाउंट मिल सके।`,
+    stepSetupMicrosoft: link => `अपनी टीम के लिए ${link("Microsoft 365 Business Basic")} (मुफ़्त) सेट करें, ताकि सबको Copilot Chat के साथ संस्था का अकाउंट मिल सके।`,
+    noteMsApproved: `आपका NGO पहले से Microsoft Nonprofits में स्वीकृत है, इसलिए हमने Microsoft 365 सुझाया है, जिसे आप बिना नए आवेदन के अभी सेट कर सकते हैं।`,
+    stepMove: link => `अपनी टीम को ${link("Google Workspace for Nonprofits")} (मुफ़्त) पर ले जाएँ, ताकि सबको Gemini और NotebookLM के साथ संस्था का अकाउंट मिल सके।`,
+    stepTellStaff: base => `पक्का करें कि सबको पता हो कि उनके पास पहले से <strong>${base}</strong> है, और वे इसे इस्तेमाल करने के लिए अपने वर्क अकाउंट से साइन-इन करें।`,
+    stepBuy: (links, seats) => `${links} के लिए नॉन-प्रॉफ़िट कीमत का अनुरोध करें, और सबसे ज़्यादा लिखने और विश्लेषण करने वाले कर्मचारियों के लिए ${seats} ख़रीदें।`,
+    stepReview: `तीन महीने बाद इस्तेमाल की समीक्षा करें। जो लोग अपनी सीट कम इस्तेमाल करते हैं, उनकी सीटें ज़रूरतमंद लोगों को दें, और माँग हो तो सीटें बढ़ाएँ।`,
+    stepBuyPilot: (links, seats, days) => `${links} के लिए नॉन-प्रॉफ़िट कीमत का अनुरोध करें, और ${days} दिन के पायलट के लिए ${seats} ख़रीदें। ये सीटें उन कर्मचारियों को दें जो हर हफ़्ते AI इस्तेमाल कर सकते हैं, जैसे फ़ंडरेज़िंग, M&E और लीडरशिप वाले लोग।`,
+    stepReviewPilot: (days, target) => `${days} दिन बाद देखें कि किसने अपनी सीट नियमित रूप से इस्तेमाल की। जो लोग अपनी सीट कम इस्तेमाल करते हैं, उनकी सीटें दूसरों को दें, और साफ़ माँग होने पर ही सीटें बढ़ाएँ, ज़्यादा से ज़्यादा लगभग ${target} तक।`,
+    optionsTitle: "हमने इन विकल्पों पर विचार किया",
+    stepsTitle: "अगले कदम",
+    findVendor: "अपनी AI ज़रूरतों के लिए टेक वेंडर खोजें",
+    answersTitle: "आपके जवाब",
+    ansBudget: "सालाना बजट",
+    ansStaff: "ज़्यादातर दिनों में कंप्यूटर इस्तेमाल करने वाले कर्मचारी",
+    ansSuite: "ऑफ़िस सुइट",
+    ansVerified: "नॉन-प्रॉफ़िट प्रोग्राम में स्वीकृत",
+    ansFcra: "FCRA रजिस्ट्रेशन",
+    sourcesTitle: "स्रोत",
+    sourcesNote: date => `ये सुझाव इन आधिकारिक वेंडर पेजों पर आधारित हैं। कीमतें आख़िरी बार ${date} को जाँची गईं।`
+  }
+};
+
+let lang = "en";
+const T = () => TEXT[lang];
+// Pick the Hindi version of a CONFIG text field when Hindi is on and one exists.
+const L = (obj, field) => (lang === "hi" && obj[field + "_hi"]) || obj[field];
+
+
+/* ---------- Form options ---------- */
+const OPTIONS = {
+  // Approval question (v17): which programme the NGO is approved on, in priority order.
+  verified: [ { id: "google" }, { id: "microsoft" }, { id: "goodstack" }, { id: "no" }, { id: "unsure" } ],
+  fcra: [ { id: "yes" }, { id: "no" }, { id: "unsure" } ]
+};
+const optLabel = (group, id) => T().options[group][id];
+
+// Builds radio pills, keeping any choice already made (so switching language doesn't clear it).
+function pills(containerId, name, items, labelFn) {
+  const el = document.getElementById(containerId);
+  const current = radio(name);
+  el.innerHTML = items.map(it =>
+    `<input type="radio" name="${name}" id="${name}-${it.id}" value="${it.id}"${it.id === current ? " checked" : ""}><label for="${name}-${it.id}">${labelFn(it)}</label>`
+  ).join("");
+}
+
+const suiteSel = document.getElementById("suite");
+const verifiedSel = document.getElementById("verified");
+
+// The FCRA question appears only where the advice depends on Google for Nonprofits.
+// Not asked when the NGO is already approved by Google for Nonprofits, which needs FCRA in India,
+// or when an NGO with no suite is already approved by Microsoft: it gets the Microsoft route (v17).
+const asksFcra = (suiteId, approval) => !!(suiteId && CONFIG.googleIndiaRequiresFcra && CONFIG.suites[suiteId].askFcra &&
+  approval !== "google" &&
+  !(CONFIG.suites[suiteId].family === "none" && approval === "microsoft"));
+
+function renumber() {
+  const showVerified = suiteSel.value && !CONFIG.suites[suiteSel.value].verified;
+  const showFcra = asksFcra(suiteSel.value, verifiedSel.value);
+  document.getElementById("verified-field").style.display = showVerified ? "" : "none";
+  document.getElementById("fcra-field").style.display = showFcra ? "" : "none";
+  document.querySelectorAll(".qn").forEach(q => {
+    q.textContent = Number(q.dataset.base) + (showVerified ? 1 : 0);
+  });
+}
+suiteSel.addEventListener("change", renumber);
+verifiedSel.addEventListener("change", renumber);
+
+// Fill static links from CONFIG; all open in a new tab.
+function fillLinks(root) {
+  root.querySelectorAll("a[data-link]").forEach(a => {
+    a.href = a.dataset.link === "ipn" ? CONFIG.ipnHomeUrl : CONFIG.verifyLinks[a.dataset.link];
+    a.target = "_blank";
+    a.rel = "noopener";
+  });
+}
+
+const dateText = s => lang === "hi" ? s.replace(/[A-Z][a-z]+/, m => MONTHS_HI[m] || m) : s;
+
+/* ---------- Language switching ---------- */
+let lastResult = null;
+
+function applyLanguage(newLang) {
+  lang = newLang;
+  const t = T();
+  document.documentElement.lang = lang;
+  document.title = t.pageTitle;
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t[el.dataset.i18n]; });
+  document.querySelectorAll("[data-i18n-html]").forEach(el => { el.innerHTML = t[el.dataset.i18nHtml]; });
+  document.getElementById("staff").placeholder = t.staffPlaceholder;
+  document.getElementById("footer-prices").innerHTML =
+    t.footerPrices(dateText(CONFIG.lastUpdated), Math.round(CONFIG.gstRate * 100) + "%", CONFIG.usdToInr);
+  fillLinks(document);
+
+  pills("budget-pills", "budget", CONFIG.budgetBands, b => L(b, "label"));
+  pills("fcra-pills", "fcra", OPTIONS.fcra, o => optLabel("fcra", o.id));
+
+  const sv = suiteSel.value;
+  suiteSel.innerHTML = `<option value="">${t.suitePlaceholder}</option>` +
+    Object.entries(CONFIG.suites).map(([id, s]) => `<option value="${id}">${L(s, "label")}</option>`).join("");
+  suiteSel.value = sv;
+  const vv = verifiedSel.value;
+  verifiedSel.innerHTML = `<option value="">${t.suitePlaceholder}</option>` +
+    OPTIONS.verified.map(o => `<option value="${o.id}">${optLabel("verified", o.id)}</option>`).join("");
+  verifiedSel.value = vv;
+  renumber();
+
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  if (lastResult) render(lastResult, false);
+}
+
+document.querySelectorAll(".lang button").forEach(b =>
+  b.addEventListener("click", () => { if (b.dataset.lang !== lang) applyLanguage(b.dataset.lang); }));
+
+
+/* ---------- Helpers ---------- */
+function radio(name) { return (document.querySelector(`input[name="${name}"]:checked`) || {}).value; }
+const inr = n => "₹" + (Math.round(n / 100) * 100).toLocaleString("en-IN");
+// Finer rounding for small per-person figures, so they never show as ₹0.
+const inrPer = n => n < 1000 ? "₹" + Math.max(10, Math.round(n / 10) * 10).toLocaleString("en-IN") : inr(n);
+const yearlyInr = monthlyUsd => monthlyUsd * CONFIG.usdToInr * 12 * (1 + CONFIG.gstRate);
+const yearlyInrFromInr = monthlyInr => monthlyInr * 12 * (1 + CONFIG.gstRate);
+
+function upgradeYearlyPerUser(u) {
+  return u.inrPerUserMonth != null ? yearlyInrFromInr(u.inrPerUserMonth) : yearlyInr(u.usdPerUserMonth);
+}
+
+/* Seats: a share of computer-using staff, at least the plan minimum,
+   capped so paid AI stays within the budget share. */
+function sizeSeats(staff, budgetInr, perSeatYear, minSeats, maxSeats) {
+  const r = CONFIG.seatRules;
+  const wanted = Math.min(Math.max(minSeats, Math.ceil(staff * r.powerUserShare)), Math.max(staff, minSeats));
+  const target = Math.min(wanted, maxSeats);
+  const affordable = Math.floor((budgetInr * r.maxShareOfBudget) / perSeatYear);
+  const seats = Math.max(minSeats, Math.min(target, affordable));
+  // exceedsPlanMax: the team needs more seats than the plan allows (and can afford them)
+  return { seats, limitedByBudget: affordable < target, exceedsPlanMax: wanted > maxSeats && affordable >= maxSeats };
+}
+
+
+/* ---------- Recommendation logic ---------- */
+function recommend(inp) {
+  // FCRA: Google for Nonprofits in India needs it. Without it, an NGO with no suite
+  // gets Microsoft's nonprofit programme as its free base, and Google paid users
+  // get no nonprofit-priced Workspace upgrade.
+  const baseSuite = CONFIG.suites[inp.suite];
+  // Approval (v17): the programme the NGO is already approved on. Nonprofit suites imply it.
+  // Approval doesn't carry over to Claude or ChatGPT: each verifies through its own Goodstack form.
+  const approval = baseSuite.verified ? (baseSuite.family === "google" ? "google" : "microsoft") : inp.verified;
+  const askedFcra = asksFcra(inp.suite, approval);
+  const noFcra = askedFcra && inp.fcra === "no";
+  const fcraUnsure = askedFcra && inp.fcra === "unsure";
+  // No suite: Microsoft 365 as the free base without FCRA, or when already approved by Microsoft.
+  const msBase = baseSuite.family === "none" && (noFcra || approval === "microsoft");
+  const msBaseline = baseSuite.noFcra && (approval === "microsoft"
+    ? { ...baseSuite.noFcra.baseline, detail: baseSuite.noFcra.baseline.detailApproved, detail_hi: baseSuite.noFcra.baseline.detailApproved_hi }
+    : baseSuite.noFcra.baseline);
+  const suite = msBase && baseSuite.noFcra
+    ? { ...baseSuite, baseline: msBaseline, upgrade: baseSuite.noFcra.upgrade }
+    : baseSuite;
+  const band = CONFIG.budgetBands.find(b => b.id === inp.budget);
+  const budgetInr = band.planningBudgetInr;
+  const verified = ["google", "microsoft", "goodstack"].includes(approval);
+  const googleOk = approval === "google";
+
+  // Price and size each assistant
+  const assistants = CONFIG.assistants.map(a => {
+    const perSeatYear = yearlyInr(a.usdPerUserMonth);
+    const sz = sizeSeats(inp.staff, budgetInr, perSeatYear, a.minSeats, a.maxSeats);
+    return { ...a, perSeatYear, ...sz, totalYear: perSeatYear * sz.seats };
+  }).sort((x, y) => x.perSeatYear - y.perSeatYear);
+
+  const cheapest = assistants[0];
+  const equivalent = assistants.filter(a =>
+    (a.perSeatYear - cheapest.perSeatYear) / cheapest.perSeatYear * 100 <= CONFIG.equivalenceThresholdPct);
+  // Pilot: start small, then expand up to the target (cheapest.seats) if usage supports it.
+  const sr = CONFIG.seatRules;
+  const targetSeats = cheapest.seats;
+  const pilotSeats = Math.min(targetSeats,
+    Math.max(sr.pilotMinSeats, cheapest.minSeats, Math.min(sr.pilotMaxSeats, Math.ceil(inp.staff * sr.pilotShare))));
+  const assistantPick = {
+    names: equivalent.map(a => a.name),
+    seats: pilotSeats,
+    targetSeats,
+    phased: pilotSeats < targetSeats,
+    limitedByBudget: cheapest.limitedByBudget,
+    exceedsPlanMax: cheapest.exceedsPlanMax,
+    planMax: cheapest.maxSeats,
+    minYear: Math.min(...equivalent.map(a => a.perSeatYear * pilotSeats)),
+    maxYear: Math.max(...equivalent.map(a => a.perSeatYear * pilotSeats)),
+    targetMinYear: Math.min(...equivalent.map(a => a.perSeatYear * targetSeats)),
+    targetMaxYear: Math.max(...equivalent.map(a => a.perSeatYear * targetSeats)),
+    list: equivalent
+  };
+
+  // Suite upgrade option (if any)
+  let upgrade = null;
+  if (suite.upgrade && !(noFcra && suite.family === "google")) {
+    const u = CONFIG.upgrades[suite.upgrade];
+    const perUserYear = upgradeYearlyPerUser(u);
+    // Whole-org editions are priced for all staff; per-user add-ons for the same
+    // number of power users as the assistant option, so the two compare fairly.
+    const users = u.appliesTo === "allStaff" ? inp.staff : assistantPick.seats;
+    upgrade = { ...u, perUserYear, users, totalYear: perUserYear * users };
+  }
+
+  // The paid layer is always the assistant (v18). The suite upgrade is shown only as an
+  // alternative. Before v18 it was recommended for Google suites when the main use was writing.
+  const paidYear = assistantPick.minYear;
+  const paidYearMax = assistantPick.maxYear;
+
+  // Fallback line (the wording is built in render, so it follows the chosen language)
+  const fbSeats = Math.max(CONFIG.seatRules.fallbackSeats, cheapest.minSeats);
+  const fallback = {
+    kind: assistantPick.seats > fbSeats ? "start" : "free",
+    seats: fbSeats,
+    cost: equivalent.length > 1
+      ? `${inr(cheapest.perSeatYear * fbSeats)}–${inr(equivalent[equivalent.length - 1].perSeatYear * fbSeats)}`
+      : inr(cheapest.perSeatYear * fbSeats)
+  };
+
+  return { inp, suite, band, budgetInr, approval, verified, googleOk, msBase, askedFcra, noFcra, fcraUnsure, assistants, assistantPick, upgrade, paidYear, paidYearMax, fallback };
+}
+
+
+/* ---------- Rendering ---------- */
+function render(r, scroll = true) {
+  const t = T();
+  const { inp, suite, assistantPick: ap, upgrade } = r;
+  const either = ap.names.length > 1;
+  // Cost of the full number of seats the NGO may expand to after the pilot.
+  const targetText = ap.targetMinYear === ap.targetMaxYear ? inr(ap.targetMinYear) : `${inr(ap.targetMinYear)}–${inr(ap.targetMaxYear)}`;
+  const assistantLabel = ap.names.join(t.or);
+  const baseName = L(suite.baseline, "name");
+  const link = (url, text) => `<a href="${url}" target="_blank" rel="noopener">${text}</a>`;
+
+  // Headline and layers
+  let headline, summary, paidLayer;
+  {
+    headline = (ap.phased ? t.headlineAssistantPilot : t.headlineAssistant)(baseName, t.plural(ap.seats, "seat"), either ? t.aPaidAssistant : assistantLabel);
+    const source = suite.family !== "none" ? null : r.msBase ? t.srcMicrosoftNp : t.srcGoogleNp;
+    // For teams already used to an assistant that isn't the pick, name it with its cost.
+    const others = r.assistants.filter(a => !ap.names.includes(a.name));
+    summary = t.summaryAssistant(source) +
+      (ap.phased ? t.summaryPilot(CONFIG.seatRules.pilotDays, ap.seats, ap.targetSeats, targetText,
+        !ap.limitedByBudget && !ap.exceedsPlanMax) : "") +
+      (either ? t.summaryEither(ap.names.join(t.and)) : "") +
+      others.map(a => t.summaryFamiliar(a.familiarName, a.name, inr(a.perSeatYear * ap.seats), ap.seats)).join("");
+    paidLayer = {
+      who: ap.phased ? t.whoPilot(t.plural(ap.seats, "seat")) : t.plural(ap.seats, "powerUser"),
+      what: assistantLabel,
+      cost: either
+        ? t.perSeatYear(ap.list.map(a => `${a.name}: ${inr(a.perSeatYear)}`).join(" · "))
+        : t.perSeatYearNote(inr(ap.list[0].perSeatYear), L(ap.list[0], "priceNote"))
+    };
+  }
+
+  const totalText = r.paidYear === r.paidYearMax ? inr(r.paidYear) : `${inr(r.paidYear)}–${inr(r.paidYearMax)}`;
+  // Paid AI cost spread across all computer-using staff. Replaces the old "% of budget" line,
+  // which implied precision the budget bands can't support.
+  const perUserMin = r.paidYear / inp.staff, perUserMax = r.paidYearMax / inp.staff;
+  const perUserText = inrPer(perUserMin) === inrPer(perUserMax) ? inrPer(perUserMin) : `${inrPer(perUserMin)}–${inrPer(perUserMax)}`;
+
+  // "If budget is tight" line
+  const fb = r.fallback;
+  const fallbackText =
+    fb.kind === "start"   ? t.fbStart(fb.seats, assistantLabel, fb.cost) :
+                            t.fbFree(baseName.replace(t.freeSuffix, ""));
+
+  // Notes
+  const notes = [];
+  if (ap.limitedByBudget) {
+    notes.push(ap.phased
+      ? t.noteLimitedTarget(ap.targetSeats, t.pct(CONFIG.seatRules.maxShareOfBudget * 100))
+      : t.noteLimited(ap.seats, t.pct(CONFIG.seatRules.maxShareOfBudget * 100)));
+  }
+  if (ap.exceedsPlanMax) {
+    notes.push((ap.phased ? t.noteExceedsPilot : t.noteExceeds)(ap.names[0], ap.planMax, ap.list.map(a => a.vendor).join(t.or)));
+  }
+  if (inp.staff < CONFIG.seatRules.minSeats) {
+    notes.push(t.noteMinSeats(CONFIG.seatRules.minSeats));
+    const p = CONFIG.singleUserPlan;
+    notes.push(t.noteSingleUser(p.names.join(t.or), "₹" + p.inrPerMonth.toLocaleString("en-IN"), inr(p.inrPerMonth * 12)));
+  }
+  if (r.noFcra) {
+    notes.push(suite.family === "none" ? t.noteNoFcraNone : t.noteNoFcraPaid);
+  }
+  if (r.fcraUnsure) {
+    notes.push(suite.family === "none" ? t.noteFcraUnsureNone : t.noteFcraUnsurePaid);
+  }
+  if (r.msBase && !r.noFcra) {
+    notes.push(t.noteMsApproved);
+  }
+  if (!r.verified) {
+    notes.push(inp.verified === "unsure" ? t.noteUnsure : t.noteUnverified);
+  }
+  // Org-type rules matter whenever the NGO still has to apply to a programme.
+  const needsMsApplication = r.msBase && r.approval !== "microsoft";
+  const needsGoogleApplication = !r.googleOk && !r.msBase && suite.family === "none";
+  if (!r.verified || needsMsApplication || needsGoogleApplication) {
+    notes.push(t.noteOrgTypes);
+  }
+
+  // Options considered
+  const opts = [];
+  opts.push({
+    badge: "base", badgeText: t.badgeBase,
+    title: baseName,
+    text: L(suite.baseline, "detail"),
+    price: t.noExtraCost
+  });
+  opts.push({
+    badge: "rec", badgeText: t.badgeRec,
+    title: ap.phased ? t.optAssistantTitlePilot(t.plural(ap.seats, "seat"), ap.targetSeats) : t.optAssistantTitle(t.plural(ap.seats, "powerUser")),
+    text: either ? t.optEither(ap.names.join(t.and)) : t.optRecommended(r.assistants[0].name, r.assistants.filter(a => !ap.names.includes(a.name)).map(a => a.name).join(t.or)),
+    list: r.assistants.map(a => t.optAssistantLine(a.name, inr(a.perSeatYear), inr(a.perSeatYear * ap.seats), ap.seats, L(a, "strengths"))),
+    price: ap.phased
+      ? t.perYearPilot(either ? `${inr(ap.minYear)}–${inr(ap.maxYear)}` : inr(ap.minYear), targetText, ap.targetSeats)
+      : either ? t.perYear(`${inr(ap.minYear)}–${inr(ap.maxYear)}`) : t.perYear(inr(ap.minYear))
+  });
+  if (upgrade) {
+    opts.push({
+      badge: "alt", badgeText: t.badgeAlt,
+      title: L(upgrade, "name"),
+      text: L(upgrade, "summary") +
+        (upgrade.appliesTo === "allStaff" ? t.upgradeAllStaff(inp.staff) : t.upgradeSeats) +
+        (!r.googleOk && suite.family === "google" ? t.upgradeNeedsGoogle : ""),
+      price: t.upgradePrice(inr(upgrade.totalYear), t.plural(upgrade.users, "user"))
+    });
+  }
+
+  // Next steps
+  const steps = [];
+  const goodstackLink = text => link(CONFIG.verifyLinks.goodstack, text);
+  const googleStep = () => t.stepGoogle(text => link(CONFIG.verifyLinks.google, text), goodstackLink);
+  // Goodstack step before buying a paid assistant (v17). Claude and ChatGPT each confirm
+  // nonprofit status through their own Goodstack form, so Google or Microsoft approval
+  // doesn't carry over on its own. Skipped only when the NGO says it's verified through Goodstack.
+  const assistantVerifyStep = () =>
+    r.approval === "goodstack" ? null :
+    r.approval === "google" ? t.stepGoodstackGoogle(goodstackLink) :
+    r.approval === "microsoft" ? t.stepGoodstackMs(goodstackLink) :
+    t.stepGoodstack(goodstackLink);
+  const pushStep = st => { if (st) steps.push(st); };
+  if (r.msBase) {
+    // No suite, Microsoft route: apply to Microsoft unless already approved there.
+    if (r.approval !== "microsoft") steps.push(t.stepMicrosoft(text => link(CONFIG.verifyLinks.microsoft, text)));
+    pushStep(assistantVerifyStep());
+    steps.push((r.approval === "microsoft" ? t.stepSetupMicrosoft : t.stepMoveMicrosoft)(text => link(suite.noFcra.setupUrl, text)));
+  } else if (suite.family === "none") {
+    // No suite, Google route: apply to Google for Nonprofits unless already approved there.
+    if (!r.googleOk) steps.push(googleStep());
+    pushStep(assistantVerifyStep());
+    steps.push(t.stepMove(text => link(CONFIG.upgrades.googleStandard.applyUrl, text)));
+  } else {
+    // Google and Microsoft suites. Copilot Chat is already free on any eligible Microsoft 365
+    // plan, so Microsoft Nonprofits approval isn't needed here; the assistant needs Goodstack.
+    pushStep(assistantVerifyStep());
+    steps.push(t.stepTellStaff(baseName));
+  }
+  const links = ap.list.map(a => link(a.applyUrl, a.name)).join(t.or);
+  steps.push(ap.phased
+    ? t.stepBuyPilot(links, t.plural(ap.seats, "seat"), CONFIG.seatRules.pilotDays)
+    : t.stepBuy(links, t.plural(ap.seats, "seat")));
+  steps.push(ap.phased
+    ? t.stepReviewPilot(CONFIG.seatRules.pilotDays, ap.targetSeats)
+    : t.stepReview);
+
+  // Summary of what the user entered
+  const answers = [
+    [t.ansBudget, L(r.band, "label")],
+    [t.ansStaff, inp.staff.toLocaleString("en-IN")],
+    [t.ansSuite, L(suite, "label")]
+  ];
+  if (!suite.verified) answers.push([t.ansVerified, optLabel("verified", inp.verified)]);
+  if (r.askedFcra) answers.push([t.ansFcra, optLabel("fcra", inp.fcra)]);
+
+  const html = `
+    <div class="rec">
+      <div class="rec-head">
+        <div>
+          <div class="tag">${t.tag}</div>
+          <h2>${headline}</h2>
+        </div>
+        <button type="button" class="print" onclick="window.print()">${t.print}</button>
+      </div>
+      <div class="rec-body">
+        <p class="rec-summary">${summary}</p>
+        <div class="layers">
+          <div class="layer">
+            <div class="who">${t.everyone(inp.staff)}</div>
+            <div class="what">${baseName}</div>
+            <div class="cost">${t.noExtraCost}</div>
+          </div>
+          <div class="layer">
+            <div class="who">${paidLayer.who}</div>
+            <div class="what">${paidLayer.what}</div>
+            <div class="cost">${paidLayer.cost}</div>
+          </div>
+        </div>
+        <div class="total">
+          <span class="amt">${totalText}</span>
+          <span>${t.estPerYear}</span>
+          <span class="note">${t.perComputerUser(perUserText)}</span>
+        </div>
+        <div class="fallback"><strong>${t.ifTight}</strong> ${fallbackText}</div>
+        ${notes.map(n => `<div class="alert">${n}</div>`).join("")}
+      </div>
+    </div>
+
+    <section class="blk">
+    <h3 class="section">${t.optionsTitle}</h3>
+    <div class="options">
+      ${opts.map(o => `
+        <div class="opt ${o.badge === "rec" ? "is-rec" : ""}">
+          <span class="badge ${o.badge}">${o.badgeText}</span>
+          <h4>${o.title}</h4>
+          <p>${o.text}</p>
+          ${o.list ? `<ul>${o.list.map(l => `<li>${l}</li>`).join("")}</ul>` : ""}
+          <p class="price" style="margin-top:10px">${o.price}</p>
+        </div>`).join("")}
+    </div>
+    </section>
+
+    <section class="blk">
+    <h3 class="section">${t.stepsTitle}</h3>
+    <ol class="steps">${steps.map(s => `<li>${s}</li>`).join("")}</ol>
+    </section>
+
+    <div class="vendor-cta">
+      <a class="vendor-btn" href="${CONFIG.vendorDirectoryUrl}" target="_blank" rel="noopener">${t.findVendor}</a>
+    </div>
+
+    <section class="blk">
+    <h3 class="section">${t.answersTitle}</h3>
+    <dl class="answers">
+      ${answers.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}
+    </dl>
+    </section>
+
+    <section class="blk">
+    <h3 class="section">${t.sourcesTitle}</h3>
+    <p class="sources-note">${t.sourcesNote(dateText(CONFIG.lastUpdated))}</p>
+    <ul class="sources">${CONFIG.sources.map(src => `<li>${link(src.url, L(src, "text"))}</li>`).join("")}</ul>
+    </section>
+  `;
+
+  lastResult = r;
+  const out = document.getElementById("results");
+  out.innerHTML = html;
+  out.style.display = "block";
+  if (scroll) out.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+
+/* ---------- Form handling ---------- */
+document.getElementById("form-card").addEventListener("submit", e => {
+  e.preventDefault();
+  const staff = parseInt(document.getElementById("staff").value, 10);
+  const inp = {
+    budget: radio("budget"),
+    staff,
+    suite: suiteSel.value,
+    verified: verifiedSel.value,
+    fcra: radio("fcra")
+  };
+  const needVerified = inp.suite && !CONFIG.suites[inp.suite].verified;
+  const checks = {
+    budget: !!inp.budget,
+    staff: Number.isFinite(staff) && staff >= 1 && staff <= 2000,
+    suite: !!inp.suite,
+    verified: !needVerified || !!inp.verified,
+    fcra: !asksFcra(inp.suite, inp.verified) || !!inp.fcra
+  };
+  let ok = true;
+  for (const [k, v] of Object.entries(checks)) {
+    document.getElementById("err-" + k).style.display = v ? "none" : "block";
+    if (!v) ok = false;
+  }
+  if (!ok) return;
+  render(recommend(inp));
+});
+
+// "Clear selection" (v19): empties every answer, hides the error messages, the
+// conditional questions and any recommendation on screen. The language stays as chosen.
+document.getElementById("clear-btn").addEventListener("click", () => {
+  document.querySelectorAll('#form-card input[type="radio"]').forEach(r => { r.checked = false; });
+  document.getElementById("staff").value = "";
+  suiteSel.value = "";
+  verifiedSel.value = "";
+  document.querySelectorAll("#form-card .error").forEach(el => { el.style.display = "none"; });
+  renumber();
+  lastResult = null;
+  const out = document.getElementById("results");
+  out.innerHTML = "";
+  out.style.display = "none";
+  document.getElementById("form-card").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+// Start in English, or in Hindi if the link ends in ?lang=hi
+applyLanguage(new URLSearchParams(location.search).get("lang") === "hi" ? "hi" : "en");
+</script>
+</body>
+</html>
