@@ -225,7 +225,7 @@
   <div class="wrap fine">
     <p id="footer-prices"></p>
     <p data-i18n="footerEndorse">Recommendations are based on price and fit for typical NGO needs, and are not an endorsement of any product.</p>
-    <p data-i18n="footerPrivacy">We count page visits and recommendations anonymously. Your answers never leave this page.</p>
+    <p data-i18n="footerPrivacy">We count visits and, anonymously, which options are chosen, such as office suite and budget range. Nothing identifies your NGO.</p>
     <p class="disclaimer" data-i18n-html="disclaimer"></p>
   </div>
 </footer>
@@ -498,7 +498,7 @@ const TEXT = {
     errChoice: "Please choose an option.",
     footerPrices: (date, gst, fx) => `Prices last updated <strong>${date}</strong>. Costs are indicative annual estimates in Indian rupees, including ${gst} GST, converted at ₹${fx} per US dollar. They assume your NGO is approved for each vendor's nonprofit programme. Please confirm current prices with the vendor before buying.`,
     footerEndorse: "Recommendations are based on price and fit for typical NGO needs, and are not an endorsement of any product.",
-    footerPrivacy: "We count page visits and recommendations anonymously. Your answers never leave this page.",
+    footerPrivacy: "We count visits and, anonymously, which options are chosen, such as office suite and budget range. Nothing identifies your NGO.",
     disclaimer: `<strong>Disclaimer:</strong> This guide is designed as a helpful starting point for choosing AI subscriptions. It does not replace your own judgement. Please evaluate the recommendation against your organisation's needs, and confirm prices and terms with each vendor, before making any decision. Neither this tool nor <a data-link="ipn">India Partner Network</a> (IPN) is responsible for decisions you make based on it.`,
     options: {
       verified: { google: "Yes, Google for Nonprofits", microsoft: "Yes, Microsoft Nonprofits", goodstack: "Yes, through Goodstack only", no: "No, not yet", unsure: "Not sure" },
@@ -607,7 +607,7 @@ const TEXT = {
     errChoice: "कृपया एक विकल्प चुनें।",
     footerPrices: (date, gst, fx) => `कीमतें आख़िरी बार <strong>${date}</strong> को अपडेट की गईं। लागत भारतीय रुपये में सालाना अनुमान है, जिसमें ${gst} GST शामिल है, और ₹${fx} प्रति अमेरिकी डॉलर की दर से बदली गई है। यह मानकर चला गया है कि आपका NGO हर वेंडर के नॉन-प्रॉफ़िट प्रोग्राम में स्वीकृत है। ख़रीदने से पहले कृपया वेंडर से मौजूदा कीमतें पक्की कर लें।`,
     footerEndorse: "सुझाव आम NGO ज़रूरतों के लिए कीमत और उपयुक्तता के आधार पर दिए गए हैं, और ये किसी प्रोडक्ट का समर्थन नहीं हैं।",
-    footerPrivacy: "हम पेज विज़िट और सुझावों की गिनती गुमनाम रूप से करते हैं। आपके जवाब इस पेज से बाहर नहीं जाते।",
+    footerPrivacy: "हम विज़िट की गिनती करते हैं, और गुमनाम रूप से यह भी गिनते हैं कि कौन-से विकल्प चुने गए, जैसे ऑफ़िस सुइट और बजट सीमा। इससे आपके NGO की पहचान नहीं होती।",
     disclaimer: `<strong>अस्वीकरण:</strong> यह गाइड AI सब्सक्रिप्शन चुनने के लिए एक उपयोगी शुरुआत है। यह आपके अपने विवेक की जगह नहीं लेती। कोई भी फ़ैसला लेने से पहले, कृपया इस सुझाव को अपनी संस्था की ज़रूरतों के हिसाब से परखें, और हर वेंडर से कीमतें और शर्तें पक्की करें। इसके आधार पर लिए गए आपके फ़ैसलों के लिए न तो यह टूल और न ही <a data-link="ipn">India Partner Network</a> (IPN) ज़िम्मेदार है।`,
     options: {
       verified: { google: "हाँ, Google for Nonprofits", microsoft: "हाँ, Microsoft Nonprofits", goodstack: "हाँ, सिर्फ़ Goodstack के ज़रिए", no: "नहीं, अभी नहीं", unsure: "पक्का नहीं पता" },
@@ -1150,12 +1150,32 @@ document.getElementById("form-card").addEventListener("submit", e => {
     if (!v) ok = false;
   }
   if (!ok) return;
-  render(recommend(inp));
-  // Anonymous count of recommendations (v22). Sends only the page language, never the answers.
-  // If the counter is blocked or offline, nothing happens and the page works as before.
-  try { window.goatcounter && window.goatcounter.count &&
-    window.goatcounter.count({ path: "recommendation-" + lang, title: "Recommendation generated", event: true }); } catch (e) {}
+  const r = recommend(inp);
+  render(r);
+  countRecommendation(inp, r);
 });
+
+/* ---------- Anonymous usage counts (v22, answers added in v23) ----------
+   Each recommendation sends a few named counts to GoatCounter: the page language, then one
+   count per answer (staff as a band, never the exact number), and one suite-by-budget count.
+   No names, no exact figures, no cookies. Questions that weren't shown aren't counted.
+   If the counter is blocked or offline, nothing happens and the page works as before. */
+const STAFF_BANDS = [[1, "1"], [10, "2-10"], [25, "11-25"], [50, "26-50"], [100, "51-100"], [250, "101-250"], [500, "251-500"], [Infinity, "501+"]];
+const staffBand = n => STAFF_BANDS.find(([max]) => n <= max)[1];
+
+function countRecommendation(inp, r) {
+  const gc = window.goatcounter;
+  if (!gc || !gc.count) return;
+  const send = (path, title) => { try { gc.count({ path, title, event: true }); } catch (e) {} };
+  const suite = CONFIG.suites[inp.suite], band = CONFIG.budgetBands.find(b => b.id === inp.budget);
+  send("recommendation-" + lang, "Recommendation generated");
+  send("suite/" + inp.suite, "Office suite: " + suite.label);
+  send("budget/" + inp.budget, "Budget: " + band.label);
+  send("staff/" + staffBand(inp.staff), "Computer-using staff: " + staffBand(inp.staff));
+  if (!suite.verified) send("approval/" + inp.verified, "Approved on: " + TEXT.en.options.verified[inp.verified]);
+  if (r.askedFcra) send("fcra/" + inp.fcra, "FCRA registration: " + TEXT.en.options.fcra[inp.fcra]);
+  send("suite-budget/" + inp.suite + "/" + inp.budget, "Suite by budget: " + suite.label + " | " + band.label);
+}
 
 // "Clear selection" (v19): empties every answer, hides the error messages, the
 // conditional questions and any recommendation on screen. The language stays as chosen.
@@ -1176,8 +1196,8 @@ document.getElementById("clear-btn").addEventListener("click", () => {
 // Start in English, or in Hindi if the link ends in ?lang=hi
 applyLanguage(new URLSearchParams(location.search).get("lang") === "hi" ? "hi" : "en");
 </script>
-<!-- Anonymous, cookie-free visit counter (GoatCounter, v22). It receives page visits and the
-     recommendation count only; none of the form answers. Dashboard: https://ipn-ai-guide.goatcounter.com/ -->
+<!-- Anonymous, cookie-free visit counter (GoatCounter, v22). It receives page visits, and for each
+     recommendation the banded answers sent by countRecommendation() (v23). Dashboard: https://ipn-ai-guide.goatcounter.com/ -->
 <script data-goatcounter="https://ipn-ai-guide.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
