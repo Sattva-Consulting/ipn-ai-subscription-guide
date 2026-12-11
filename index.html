@@ -82,7 +82,7 @@
           "name": "Does Google for Nonprofits need FCRA registration in India?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. In India, Google for Nonprofits accepts only Societies, Trusts and Section 8 companies with FCRA registration, verified through Goodstack. Without FCRA, Microsoft's nonprofit programme is the free alternative: its published eligibility rules don't require FCRA."
+            "text": "Yes. In India, Google for Nonprofits accepts only Societies, Trusts and Section 8 companies with FCRA registration, verified through <a href=\"https://goodstack.org/\" target=\"_blank\" rel=\"noopener\">Goodstack</a>. Without FCRA, Microsoft's nonprofit programme is the free alternative: its published eligibility rules don't require FCRA."
           }
         },
         {
@@ -90,7 +90,7 @@
           "name": "Can NGOs without FCRA get nonprofit prices for ChatGPT and Claude?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Nonprofit prices for ChatGPT and Claude need verification through Goodstack, which is free, and they don't ask for FCRA registration."
+            "text": "Yes. Nonprofit prices for ChatGPT and Claude need verification through <a href=\"https://goodstack.org/\" target=\"_blank\" rel=\"noopener\">Goodstack</a>, which is free, and they don't ask for FCRA registration."
           }
         },
         {
@@ -98,7 +98,7 @@
           "name": "What is Goodstack?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Goodstack is a free verification service that Google, ChatGPT and Claude use to confirm that an NGO qualifies for their nonprofit prices. Microsoft has also used it since September 2025. Approval by one vendor doesn't carry over on its own: each vendor has its own Goodstack form, though a repeat check may be quicker."
+            "text": "<a href=\"https://goodstack.org/\" target=\"_blank\" rel=\"noopener\">Goodstack</a> is a free verification service that Google, ChatGPT and Claude use to confirm that an NGO qualifies for their nonprofit prices. Microsoft has also used it since September 2025. Approval by one vendor doesn't carry over on its own: each vendor has its own <a href=\"https://goodstack.org/\" target=\"_blank\" rel=\"noopener\">Goodstack</a> form, though a repeat check may be quicker."
           }
         },
         {
@@ -387,9 +387,9 @@
     <h2 id="faq-title" data-i18n="faqTitle">Common questions</h2>
     <div id="faq-body">
       <details><summary>Which AI subscriptions should an NGO in India buy?</summary><p>For most small and mid-size NGOs: give everyone the AI that comes free with your office suite (Gemini with Google Workspace for Nonprofits, or Copilot Chat with Microsoft 365), then buy a few seats of a paid AI assistant for the people who write and analyse the most, starting with a 90-day pilot. The guide at the top of this page sizes this to your team and budget.</p></details>
-      <details><summary>Does Google for Nonprofits need FCRA registration in India?</summary><p>Yes. In India, Google for Nonprofits accepts only Societies, Trusts and Section 8 companies with FCRA registration, verified through Goodstack. Without FCRA, Microsoft's nonprofit programme is the free alternative: its published eligibility rules don't require FCRA.</p></details>
-      <details><summary>Can NGOs without FCRA get nonprofit prices for ChatGPT and Claude?</summary><p>Yes. Nonprofit prices for ChatGPT and Claude need verification through Goodstack, which is free, and they don't ask for FCRA registration.</p></details>
-      <details><summary>What is Goodstack?</summary><p>Goodstack is a free verification service that Google, ChatGPT and Claude use to confirm that an NGO qualifies for their nonprofit prices. Microsoft has also used it since September 2025. Approval by one vendor doesn't carry over on its own: each vendor has its own Goodstack form, though a repeat check may be quicker.</p></details>
+      <details><summary>Does Google for Nonprofits need FCRA registration in India?</summary><p>Yes. In India, Google for Nonprofits accepts only Societies, Trusts and Section 8 companies with FCRA registration, verified through <a href="https://goodstack.org/" target="_blank" rel="noopener">Goodstack</a>. Without FCRA, Microsoft's nonprofit programme is the free alternative: its published eligibility rules don't require FCRA.</p></details>
+      <details><summary>Can NGOs without FCRA get nonprofit prices for ChatGPT and Claude?</summary><p>Yes. Nonprofit prices for ChatGPT and Claude need verification through <a href="https://goodstack.org/" target="_blank" rel="noopener">Goodstack</a>, which is free, and they don't ask for FCRA registration.</p></details>
+      <details><summary>What is Goodstack?</summary><p><a href="https://goodstack.org/" target="_blank" rel="noopener">Goodstack</a> is a free verification service that Google, ChatGPT and Claude use to confirm that an NGO qualifies for their nonprofit prices. Microsoft has also used it since September 2025. Approval by one vendor doesn't carry over on its own: each vendor has its own <a href="https://goodstack.org/" target="_blank" rel="noopener">Goodstack</a> form, though a repeat check may be quicker.</p></details>
       <details><summary>Are Gemini and Copilot free for NGOs?</summary><p>The chat versions are. Google Workspace for Nonprofits includes the Gemini app and NotebookLM at no cost, and Microsoft 365 Copilot Chat is free for anyone signed in with a work account on an eligible Microsoft 365 plan. AI built into Gmail and Docs, or into Word, Excel and Outlook, costs extra.</p></details>
       <details><summary>How much does a paid AI assistant cost an Indian NGO?</summary><p>At nonprofit prices, ChatGPT Business costs about ₹10,500 per user a year and Claude Team costs about ₹4,000 per user a year, including 18% GST. Team plans need at least 2 seats. Prices were last checked on 5 December 2026; confirm them with the vendor before buying.</p></details>
     </div>
@@ -780,11 +780,11 @@ const TEXT = {
       ["Which AI subscriptions should an NGO in India buy?",
        `For most small and mid-size NGOs: give everyone the AI that comes free with your office suite (Gemini with Google Workspace for Nonprofits, or Copilot Chat with Microsoft 365), then buy a few seats of a paid AI assistant for the people who write and analyse the most, starting with a ${c.pilotDays}-day pilot. The guide at the top of this page sizes this to your team and budget.`],
       c.fcra && ["Does Google for Nonprofits need FCRA registration in India?",
-       "Yes. In India, Google for Nonprofits accepts only Societies, Trusts and Section 8 companies with FCRA registration, verified through Goodstack. Without FCRA, Microsoft's nonprofit programme is the free alternative: its published eligibility rules don't require FCRA."],
+       `Yes. In India, Google for Nonprofits accepts only Societies, Trusts and Section 8 companies with FCRA registration, verified through ${c.gs("Goodstack")}. Without FCRA, Microsoft's nonprofit programme is the free alternative: its published eligibility rules don't require FCRA.`],
       [`Can NGOs without FCRA get nonprofit prices for ${c.names}?`,
-       `Yes. Nonprofit prices for ${c.names} need verification through Goodstack, which is free, and they don't ask for FCRA registration.`],
+       `Yes. Nonprofit prices for ${c.names} need verification through ${c.gs("Goodstack")}, which is free, and they don't ask for FCRA registration.`],
       ["What is Goodstack?",
-       `Goodstack is a free verification service that Google, ${c.names} use to confirm that an NGO qualifies for their nonprofit prices. Microsoft has also used it since September 2025. Approval by one vendor doesn't carry over on its own: each vendor has its own Goodstack form, though a repeat check may be quicker.`],
+       `${c.gs("Goodstack")} is a free verification service that Google, ${c.names} use to confirm that an NGO qualifies for their nonprofit prices. Microsoft has also used it since September 2025. Approval by one vendor doesn't carry over on its own: each vendor has its own ${c.gs("Goodstack")} form, though a repeat check may be quicker.`],
       ["Are Gemini and Copilot free for NGOs?",
        "The chat versions are. Google Workspace for Nonprofits includes the Gemini app and NotebookLM at no cost, and Microsoft 365 Copilot Chat is free for anyone signed in with a work account on an eligible Microsoft 365 plan. AI built into Gmail and Docs, or into Word, Excel and Outlook, costs extra."],
       ["How much does a paid AI assistant cost an Indian NGO?",
@@ -918,11 +918,11 @@ const TEXT = {
       ["भारत में किसी NGO को कौन-से AI सब्सक्रिप्शन लेने चाहिए?",
        `ज़्यादातर छोटे और मझोले NGO के लिए: सबको वह AI दें जो आपके ऑफ़िस सुइट के साथ मुफ़्त मिलता है (Google Workspace for Nonprofits के साथ Gemini, या Microsoft 365 के साथ Copilot Chat), फिर सबसे ज़्यादा लिखने और विश्लेषण करने वाले लोगों के लिए किसी पेड AI असिस्टेंट की कुछ सीटें ख़रीदें, और शुरुआत ${c.pilotDays} दिन के पायलट से करें। इस पेज के ऊपर दी गई गाइड यह आपकी टीम और बजट के हिसाब से तय करती है।`],
       c.fcra && ["क्या भारत में Google for Nonprofits के लिए FCRA रजिस्ट्रेशन ज़रूरी है?",
-       "हाँ। भारत में Google for Nonprofits सिर्फ़ उन Society, Trust और Section 8 कंपनियों को स्वीकार करता है जिनके पास FCRA रजिस्ट्रेशन है, और सत्यापन Goodstack के ज़रिए होता है। FCRA के बिना Microsoft का नॉन-प्रॉफ़िट प्रोग्राम मुफ़्त विकल्प है: इसके प्रकाशित पात्रता नियमों में FCRA ज़रूरी नहीं है।"],
+       `हाँ। भारत में Google for Nonprofits सिर्फ़ उन Society, Trust और Section 8 कंपनियों को स्वीकार करता है जिनके पास FCRA रजिस्ट्रेशन है, और सत्यापन ${c.gs("Goodstack")} के ज़रिए होता है। FCRA के बिना Microsoft का नॉन-प्रॉफ़िट प्रोग्राम मुफ़्त विकल्प है: इसके प्रकाशित पात्रता नियमों में FCRA ज़रूरी नहीं है।`],
       [`क्या FCRA के बिना NGO को ${c.names} की नॉन-प्रॉफ़िट कीमतें मिल सकती हैं?`,
-       `हाँ। ${c.names} की नॉन-प्रॉफ़िट कीमतों के लिए Goodstack से सत्यापन ज़रूरी है, जो मुफ़्त है, और ये FCRA रजिस्ट्रेशन नहीं माँगते।`],
+       `हाँ। ${c.names} की नॉन-प्रॉफ़िट कीमतों के लिए ${c.gs("Goodstack")} से सत्यापन ज़रूरी है, जो मुफ़्त है, और ये FCRA रजिस्ट्रेशन नहीं माँगते।`],
       ["Goodstack क्या है?",
-       `Goodstack एक मुफ़्त सत्यापन सेवा है, जिसके ज़रिए Google, ${c.names} पुष्टि करते हैं कि कोई NGO उनकी नॉन-प्रॉफ़िट कीमतों के योग्य है। Microsoft भी सितंबर 2025 से इसका इस्तेमाल करता है। एक वेंडर की स्वीकृति अपने-आप दूसरे पर लागू नहीं होती: हर वेंडर का अपना Goodstack फ़ॉर्म होता है, हालाँकि दोबारा जाँच जल्दी हो सकती है।`],
+       `${c.gs("Goodstack")} एक मुफ़्त सत्यापन सेवा है, जिसके ज़रिए Google, ${c.names} पुष्टि करते हैं कि कोई NGO उनकी नॉन-प्रॉफ़िट कीमतों के योग्य है। Microsoft भी सितंबर 2025 से इसका इस्तेमाल करता है। एक वेंडर की स्वीकृति अपने-आप दूसरे पर लागू नहीं होती: हर वेंडर का अपना ${c.gs("Goodstack")} फ़ॉर्म होता है, हालाँकि दोबारा जाँच जल्दी हो सकती है।`],
       ["क्या NGO के लिए Gemini और Copilot मुफ़्त हैं?",
        "इनके चैट वाले रूप मुफ़्त हैं। Google Workspace for Nonprofits में Gemini ऐप और NotebookLM बिना किसी लागत के शामिल हैं, और योग्य Microsoft 365 प्लान पर वर्क अकाउंट से साइन-इन करने वाले हर व्यक्ति के लिए Microsoft 365 Copilot Chat मुफ़्त है। Gmail और Docs, या Word, Excel और Outlook के अंदर बने AI के लिए अलग से भुगतान करना होता है।"],
       ["किसी भारतीय NGO के लिए पेड AI असिस्टेंट की कीमत कितनी है?",
@@ -1006,8 +1006,10 @@ function infoContent(l) {
     ...assistants.map(a => [a.name, t.glanceAssistantWhat(a.minSeats),
       t.glanceAssistantPrice(price(a), a.usdPerUserMonth, L(a, "priceNote", l)), t.glanceAssistantNeeds])
   ];
+  // Goodstack mentions in the FAQ answers link to its site (v25).
+  const gs = text => `<a href="${CONFIG.verifyLinks.goodstack}" target="_blank" rel="noopener">${text}</a>`;
   const faq = t.faq({
-    pilotDays: CONFIG.seatRules.pilotDays, fcra, date, gst,
+    pilotDays: CONFIG.seatRules.pilotDays, fcra, date, gst, gs,
     names: assistants.map(a => a.familiarName).join(t.and),
     prices: assistants.map(a => ({ name: a.name, price: price(a) })),
     minSeats: Math.min(...assistants.map(a => a.minSeats))
