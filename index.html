@@ -278,6 +278,8 @@
     .rec-head { flex-direction: column; }
   }
   /* Price summary and FAQ below the form (v24) */
+  /* "General Information" heading above them (v28), separating general facts from the NGO's own report. */
+  h2.info-heading { color: var(--navy); font-size: 22px; margin: 36px 0 0; }
   .info h2 { margin-bottom: 8px; }
   .info .hint { margin-bottom: 14px; }
   .table-scroll { overflow-x: auto; }
@@ -301,7 +303,7 @@
     table.glance td:not(:first-child)::before { content: attr(data-label); display: block; font-size: 12.5px; color: var(--muted); font-weight: 600; }
   }
   @media print {
-    #form-card, .hero, button.print, .lang, .info { display: none !important; }
+    #form-card, .hero, button.print, .lang, .info, .info-heading { display: none !important; }
     /* The tech vendor section prints too (v26): logos, names and the directory button.
        In a saved PDF the tiles and the button stay clickable. */
     .vendor-logos li, .vendor-cta { break-inside: avoid; }
@@ -383,6 +385,8 @@
   <!-- Price summary and FAQ (v24). The English text here is a plain-HTML copy of what the
        script builds from CONFIG, so crawlers that don't run JavaScript can read it.
        Refresh it at each update (decision log, section 7). -->
+  <h2 class="info-heading" data-i18n="generalInfo">General Information</h2>
+
   <section class="card info" id="glance" aria-labelledby="glance-title">
     <h2 id="glance-title" data-i18n="glanceTitle">AI for NGOs in India: what's free and what it costs</h2>
     <div id="glance-body">
@@ -809,6 +813,7 @@ const TEXT = {
     sourcesNote: date => `Official vendor pages behind these recommendations. Prices were last checked on ${date}.`,
 
     // Price summary and FAQ below the form (v24). Numbers and product names come from CONFIG.
+    generalInfo: "General Information",
     glanceTitle: "AI for NGOs in India: what's free and what it costs",
     glanceIntro: (date, gst) => `Nonprofit prices for NGOs in India, last checked on ${date}. Paid prices are per user per year, including ${gst} GST.`,
     glanceHead: ["AI tool", "What your NGO gets", "Nonprofit price", "Approval needed"],
@@ -949,6 +954,7 @@ const TEXT = {
     sourcesTitle: "स्रोत",
     sourcesNote: date => `ये सुझाव इन आधिकारिक वेंडर पेजों पर आधारित हैं। कीमतें आख़िरी बार ${date} को जाँची गईं।`,
 
+    generalInfo: "सामान्य जानकारी",
     glanceTitle: "भारत में NGO के लिए AI: क्या मुफ़्त है और किसकी कितनी कीमत है",
     glanceIntro: (date, gst) => `भारत में NGO के लिए नॉन-प्रॉफ़िट कीमतें, आख़िरी बार ${date} को जाँची गईं। पेड कीमतें प्रति यूज़र प्रति वर्ष हैं, ${gst} GST सहित।`,
     glanceHead: ["AI टूल", "आपके NGO को क्या मिलता है", "नॉन-प्रॉफ़िट कीमत", "ज़रूरी स्वीकृति"],
