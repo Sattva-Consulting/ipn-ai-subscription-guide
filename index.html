@@ -188,7 +188,7 @@
   }
   button.secondary:hover { background: var(--sky-soft); }
   button.secondary:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
-  /* "Find a tech vendor" button between Next steps and Your answers (v20). */
+  /* "Discover more on the IPN Directory" button, at the end of the tech vendor section (v20, moved in v26). */
   .vendor-cta { margin: 26px 0 4px; }
   a.vendor-btn {
     display: inline-block; background: var(--navy); color: #fff; text-decoration: none; border-radius: 8px;
@@ -196,6 +196,20 @@
   }
   a.vendor-btn:hover { background: #0B3A66; }
   a.vendor-btn:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+  /* "Find a tech vendor for your AI needs": logo tiles linking to IPN directory listings (v26). */
+  .vendor-logos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .vendor-logos a {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; height: 100%;
+    background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 12px;
+    text-decoration: none; color: var(--muted); font-size: 13px; line-height: 1.35; text-align: center;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .vendor-logos a:hover { border-color: var(--navy); box-shadow: 0 2px 8px rgba(14, 72, 125, .12); }
+  .vendor-logos a:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+  .vendor-logos img { display: block; max-width: 100%; height: 60px; object-fit: contain; }
+  .vendors .vendor-cta { margin: 18px 0 4px; }
+  .vendors h3.section { margin-bottom: 4px; }
+  .vendors-note { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
 
   /* Results */
   #results { display: none; }
@@ -238,6 +252,7 @@
     .card, .rec-body { padding: 18px; }
     .brand { gap: 12px; }
     .brand img { height: 44px; }
+    .vendor-logos { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 480px) {
     .brand .divider, .brand .tool-name { display: none; }
@@ -286,12 +301,16 @@
     table.glance td:not(:first-child)::before { content: attr(data-label); display: block; font-size: 12.5px; color: var(--muted); font-weight: 600; }
   }
   @media print {
-    #form-card, .hero, button.print, .lang, .vendor-cta, .info { display: none !important; }
+    #form-card, .hero, button.print, .lang, .info { display: none !important; }
+    /* The tech vendor section prints too (v26): logos, names and the directory button.
+       In a saved PDF the tiles and the button stay clickable. */
+    .vendor-logos li, .vendor-cta { break-inside: avoid; }
+    .vendor-logos a { box-shadow: none; }
     body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     /* Let the recommendation box and sections flow across pages, so a tall box
        never leaves page 1 empty (v14). Keep small pieces and headings together. */
     .rec-head, .layers, .total, .fallback, .alert, .opt, .steps li, .answers div, .sources li, footer { break-inside: avoid; }
-    .rec-head, h3.section, .sources-note { break-after: avoid; }
+    .rec-head, h3.section, .sources-note, .vendors-note { break-after: avoid; }
     footer { margin-top: 20px; }
     .sources a::after { content: " (" attr(href) ")"; font-size: 11px; color: var(--muted); word-break: break-all; }
   }
@@ -610,8 +629,33 @@ const CONFIG = {
   siteUrl: "https://ai-subs-guide.indiapartnernetwork.org/",
 
   // IPN directory of tech vendors, filtered for AI services. Linked from the
-  // "Find a tech vendor" button between Next steps and Your answers (v20).
+  // "Discover more on the IPN Directory" button at the end of the tech vendor section (v20, v26).
   vendorDirectoryUrl: "https://www.indiapartnernetwork.org/wp/directory/?_sort=&s=&post_type=hp_listing&_category=89&services%5B%5D=149&domains_covered%5B%5D=46",
+
+  // Tech vendors shown as logos under "Find a tech vendor for your AI needs", in the
+  // owner's order (v26). Each links to its IPN directory listing. Logos load from the
+  // IPN directory and have empty alt text, because the name is shown under each one;
+  // if a logo doesn't load, the name still shows, once.
+  techVendors: [
+    { name: "People4Good",
+      url: "https://www.indiapartnernetwork.org/wp/directory/?hp_listing=people-4-good",
+      logo: "https://www.indiapartnernetwork.org/wp/directory/wp-content/uploads/2025/02/Frame-1-1.png" },
+    { name: "10x Impact Labs",
+      url: "https://www.indiapartnernetwork.org/wp/directory/?hp_listing=10x-impact-labs",
+      logo: "https://www.indiapartnernetwork.org/wp/directory/wp-content/uploads/2025/05/Logo-new.png" },
+    { name: "EdZola Technologies",
+      url: "https://www.indiapartnernetwork.org/wp/directory/?hp_listing=edzola-technologies-private-limited",
+      logo: "https://www.indiapartnernetwork.org/wp/directory/wp-content/uploads/2025/05/Edzola-Logo-Parthiban-V.png" },
+    { name: "Project Tech4Dev",
+      url: "https://www.indiapartnernetwork.org/wp/directory/?hp_listing=project-tech4dev",
+      logo: "https://www.indiapartnernetwork.org/wp/directory/wp-content/uploads/2025/05/LOGO-with-tagline-transparent-background-Deepak-Nanda.png" },
+    { name: "Dhwani Rural Information Systems",
+      url: "https://www.indiapartnernetwork.org/wp/directory/?hp_listing=dhwani-rural-information-system-pvt-ltd",
+      logo: "https://www.indiapartnernetwork.org/wp/directory/wp-content/uploads/2025/04/IMG-20250401-WA0009-Anup-Kumar-Srivastav.jpg" },
+    { name: "digiSarathi IT Solutions",
+      url: "https://www.indiapartnernetwork.org/wp/directory/?hp_listing=digisarathi-it-solutions-pvt-ltd",
+      logo: "https://www.indiapartnernetwork.org/wp/directory/wp-content/uploads/2025/06/digisarathi-it-solutions-pvt-ltd-bavdhan-pune-software-companies-brnw987hwr.jpg" }
+  ],
 
   // Official pages behind the recommendations, listed under "Sources" at the end
   // of the report (v13). Check each link still opens the right page every month.
@@ -752,7 +796,9 @@ const TEXT = {
     stepReviewPilot: (days, target) => `After ${days} days, check who used their seat regularly. Move seats from people who rarely use them, and add seats, up to about ${target}, only where there's clear demand.`,
     optionsTitle: "Options we considered",
     stepsTitle: "Next steps",
-    findVendor: "Find a tech vendor for your AI needs",
+    vendorsTitle: "Optional: Find a tech vendor for your AI needs",
+    vendorsNote: "Examples listed from the IPN directory, not an endorsement.",
+    findVendor: "Discover more on the IPN Directory",
     answersTitle: "Your answers",
     ansBudget: "Annual budget",
     ansStaff: "Staff using a computer most days",
@@ -891,7 +937,9 @@ const TEXT = {
     stepReviewPilot: (days, target) => `${days} दिन बाद देखें कि किसने अपनी सीट नियमित रूप से इस्तेमाल की। जो लोग अपनी सीट कम इस्तेमाल करते हैं, उनकी सीटें दूसरों को दें, और साफ़ माँग होने पर ही सीटें बढ़ाएँ, ज़्यादा से ज़्यादा लगभग ${target} तक।`,
     optionsTitle: "हमने इन विकल्पों पर विचार किया",
     stepsTitle: "अगले कदम",
-    findVendor: "अपनी AI ज़रूरतों के लिए टेक वेंडर खोजें",
+    vendorsTitle: "वैकल्पिक: अपनी AI ज़रूरतों के लिए टेक वेंडर खोजें",
+    vendorsNote: "IPN डायरेक्टरी से लिए गए उदाहरण, ये किसी का समर्थन नहीं हैं।",
+    findVendor: "IPN डायरेक्टरी पर और वेंडर देखें",
     answersTitle: "आपके जवाब",
     ansBudget: "सालाना बजट",
     ansStaff: "ज़्यादातर दिनों में कंप्यूटर इस्तेमाल करने वाले कर्मचारी",
@@ -1391,9 +1439,16 @@ function render(r, scroll = true) {
     <ol class="steps">${steps.map(s => `<li>${s}</li>`).join("")}</ol>
     </section>
 
+    <section class="blk vendors">
+    <h3 class="section">${t.vendorsTitle}</h3>
+    <p class="vendors-note">${t.vendorsNote}</p>
+    <ul class="vendor-logos">${CONFIG.techVendors.map(v => `
+      <li><a href="${v.url}" target="_blank" rel="noopener"><img src="${v.logo}" alt=""><span>${v.name}</span></a></li>`).join("")}
+    </ul>
     <div class="vendor-cta">
       <a class="vendor-btn" href="${CONFIG.vendorDirectoryUrl}" target="_blank" rel="noopener">${t.findVendor}</a>
     </div>
+    </section>
 
     <section class="blk">
     <h3 class="section">${t.answersTitle}</h3>
