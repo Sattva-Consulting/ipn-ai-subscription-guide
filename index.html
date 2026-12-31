@@ -421,6 +421,7 @@
 
 <footer>
   <div class="wrap fine">
+    <p data-i18n-html="footerReport">Found a wrong price or another issue? Please report it by writing to us at <a data-link="report" href="mailto:ipn@indiapartnernetwork.org?subject=%5BAI-Subscription-Guide%5D">ipn@indiapartnernetwork.org</a>.</p>
     <p id="footer-prices">Prices last updated <strong>5 December 2026</strong>. Costs are indicative annual estimates in Indian rupees, including 18% GST, converted at ₹93 per US dollar. They assume your NGO is approved for each vendor's nonprofit programme. Please confirm current prices with the vendor before buying.</p>
     <p data-i18n="footerEndorse">Recommendations are based on price and fit for typical NGO needs, and are not an endorsement of any product.</p>
     <p data-i18n="footerPrivacy">We count visits and, anonymously, which options are chosen, such as office suite and budget range. Nothing identifies your NGO.</p>
@@ -628,6 +629,9 @@ const CONFIG = {
   // India Partner Network homepage (linked in the footer).
   ipnHomeUrl: "https://www.indiapartnernetwork.org/",
 
+  // Where users report issues (v29): the footer's mail link opens a message with this subject.
+  reportEmail: { address: "ipn@indiapartnernetwork.org", subject: "[AI-Subscription-Guide]" },
+
   // This page's own address (v24). Used for the canonical link, which points to
   // siteUrl + "?lang=hi" on the Hindi page. Keep it in step with the <head> tags.
   siteUrl: "https://ai-subs-guide.indiapartnernetwork.org/",
@@ -726,6 +730,7 @@ const TEXT = {
     errChoice: "Please choose an option.",
     footerPrices: (date, gst, fx) => `Prices last updated <strong>${date}</strong>. Costs are indicative annual estimates in Indian rupees, including ${gst} GST, converted at ₹${fx} per US dollar. They assume your NGO is approved for each vendor's nonprofit programme. Please confirm current prices with the vendor before buying.`,
     footerEndorse: "Recommendations are based on price and fit for typical NGO needs, and are not an endorsement of any product.",
+    footerReport: `Found a wrong price or another issue? Please report it by writing to us at <a data-link="report"></a>.`,
     footerPrivacy: "We count visits and, anonymously, which options are chosen, such as office suite and budget range. Nothing identifies your NGO.",
     disclaimer: `<strong>Disclaimer:</strong> This guide is designed as a helpful starting point for choosing AI subscriptions. It does not replace your own judgement. Please evaluate the recommendation against your organisation's needs, and confirm prices and terms with each vendor, before making any decision. Neither this tool nor <a data-link="ipn">India Partner Network</a> (IPN) is responsible for decisions you make based on it.`,
     options: {
@@ -868,6 +873,7 @@ const TEXT = {
     errChoice: "कृपया एक विकल्प चुनें।",
     footerPrices: (date, gst, fx) => `कीमतें आख़िरी बार <strong>${date}</strong> को अपडेट की गईं। लागत भारतीय रुपये में सालाना अनुमान है, जिसमें ${gst} GST शामिल है, और ₹${fx} प्रति अमेरिकी डॉलर की दर से बदली गई है। यह मानकर चला गया है कि आपका NGO हर वेंडर के नॉन-प्रॉफ़िट प्रोग्राम में स्वीकृत है। ख़रीदने से पहले कृपया वेंडर से मौजूदा कीमतें पक्की कर लें।`,
     footerEndorse: "सुझाव आम NGO ज़रूरतों के लिए कीमत और उपयुक्तता के आधार पर दिए गए हैं, और ये किसी प्रोडक्ट का समर्थन नहीं हैं।",
+    footerReport: `कोई गलत कीमत या दूसरी समस्या दिखी? कृपया हमें <a data-link="report"></a> पर लिखकर बताएँ।`,
     footerPrivacy: "हम विज़िट की गिनती करते हैं, और गुमनाम रूप से यह भी गिनते हैं कि कौन-से विकल्प चुने गए, जैसे ऑफ़िस सुइट और बजट सीमा। इससे आपके NGO की पहचान नहीं होती।",
     disclaimer: `<strong>अस्वीकरण:</strong> यह गाइड AI सब्सक्रिप्शन चुनने के लिए एक उपयोगी शुरुआत है। यह आपके अपने विवेक की जगह नहीं लेती। कोई भी फ़ैसला लेने से पहले, कृपया इस सुझाव को अपनी संस्था की ज़रूरतों के हिसाब से परखें, और हर वेंडर से कीमतें और शर्तें पक्की करें। इसके आधार पर लिए गए आपके फ़ैसलों के लिए न तो यह टूल और न ही <a data-link="ipn">India Partner Network</a> (IPN) ज़िम्मेदार है।`,
     options: {
@@ -1034,6 +1040,12 @@ verifiedSel.addEventListener("change", renumber);
 // Fill static links from CONFIG; all open in a new tab.
 function fillLinks(root) {
   root.querySelectorAll("a[data-link]").forEach(a => {
+    if (a.dataset.link === "report") {   // mail link, so no new tab (v29)
+      const m = CONFIG.reportEmail;
+      a.href = `mailto:${m.address}?subject=${encodeURIComponent(m.subject)}`;
+      a.textContent = m.address;
+      return;
+    }
     a.href = a.dataset.link === "ipn" ? CONFIG.ipnHomeUrl : CONFIG.verifyLinks[a.dataset.link];
     a.target = "_blank";
     a.rel = "noopener";
